@@ -176,6 +176,11 @@ export function Footer() {
               </a>
             </li>
           </ul>
+          <p>
+            <a className="btn btn-secondary" href={googleWriteReviewUrl()} target="_blank" rel="noopener">
+              Review us on Google
+            </a>
+          </p>
         </div>
       </div>
       <div className="wrap fine">

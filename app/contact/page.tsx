@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/blocks";
 import { QuoteForm } from "@/components/quote-form";
 import { flags, HOURS_LABEL } from "@/lib/flags";
-import { absoluteUrl, business, requestCta, towns } from "@/lib/site";
+import { absoluteUrl, business, googleWriteReviewUrl, requestCta, towns } from "@/lib/site";
 
 const title = "Contact Us | Treeline Forestry, Carbondale, CO";
 const description =
@@ -35,9 +35,12 @@ export default function ContactPage() {
       </header>
       <div className="wrap split section">
         <div>
-          <p>
+          <p className="cta-row">
             <a className="btn" href={business.phoneTel}>
               Call {business.phoneDisplay}
+            </a>
+            <a className="btn btn-secondary" href={googleWriteReviewUrl()} target="_blank" rel="noopener">
+              Review us on Google
             </a>
           </p>
           {flags.claims.hours ? <p>{HOURS_LABEL}</p> : null}
