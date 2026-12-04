@@ -18,15 +18,29 @@ npm run build
 
 Visible copy comes from the December 4, 2026 inventory of the live site (`content/site-inventory.json`) and the Build Plan v2.
 
-The street address is intentionally omitted. Owner decision, Dec 4, 2026: do not display 888 Hwy 133. The Google Business Profile hides the address. The site shows the business name, phone (970) 414-0128, and the service area. LocalBusiness JSON-LD has `areaServed` and no `streetAddress`. The inventory JSON still records what the Squarespace site published; that file is not rendered.
+The street address is omitted. The site shows the business name, phone (970) 414-0128, and the service area. LocalBusiness JSON-LD has `areaServed` for the 11 towns plus the Roaring Fork Valley, and no street address.
 
-These stay off the preview until the owners confirm them in writing:
+## Claim flags
 
-- Insured, as a Treeline claim (`TRUST_INSURED`)
-- ISA certification numbers (`TRUST_CERT`)
-- Free estimates (`TRUST_FREE_ESTIMATES`). Buttons say **Request Service**.
-- The Carbondale page’s “$300 to $2,500 per tree” range
-- Hours and an after-hours policy used site-wide. Monday–Friday, 8am–5pm remains only inside the fuel-mitigation page, where that sentence already lives.
+All of these live in `lib/flags.ts` and default **off**. Set the env var to the string `true` to publish that claim. This branch leaves every flag false.
+
+| Flag | Env var | What it shows when true |
+| --- | --- | --- |
+| `trust.freeEstimates` | `TRUST_FREE_ESTIMATES` | Header and other request buttons say “Free estimate”. Trust bar shows the free-estimate item. Links still go to `/request-service`. |
+| `trust.responseTimes` | `TRUST_RESPONSE_TIMES` | Carbondale page only: “Get an itemized quote within 24 hours” and “a certified arborist will follow up within one business day.” |
+| `trust.insured` | `TRUST_INSURED` | Trust bar: “Insured: general liability and workers' comp”. |
+| `trust.isaCert` | `TRUST_ISA_CERT` (`TRUST_CERT` is the same switch) | Trust bar slot for ISA certification numbers (`TRUST_ISA_CERT_NUMBERS`) and/or an https verify link (`TRUST_ISA_VERIFY_URL`). If the flag is on and both values are empty, the slot stays hidden. |
+| `claims.licensedProvider` | `CLAIM_LICENSED_PROVIDER` | Fuel page permit step and permit FAQ: “a licensed tree care provider”. |
+| `claims.hours` | `CLAIM_HOURS` | “Monday–Friday, 7 AM–5 PM” in the footer, on Contact, and on the fuel page, plus `openingHoursSpecification` (Mo–Fr 07:00–17:00). The old 8am–5pm wording is not used. |
+| `claims.emergency` | `CLAIM_EMERGENCY` | Storm/emergency page: Treeline offers after-hours emergency response for storm damage. No response time is added. |
+| `claims.experience` | `CLAIM_EXPERIENCE` | One line, `EXPERIENCE_LINE` in `lib/flags.ts`: “over a decade in the industry as ISA certified arborist”, on About and in the fuel FAQ (also shown on home and `/faq`). |
+| `reviews.section` | `REVIEWS_SECTION` | “What our clients say”, one fully legible review image, “Read our reviews on Google”, and “Leave us a Google review”. `/reviews` stays noindex and out of the sitemap. |
+
+With a flag off, that claim is not rendered in page copy, JSON-LD, the quote email, or the confirmation page.
+
+These also stay off the preview until the owners confirm them:
+
+- The Carbondale price range
 - Google review text. The four review screenshots stay images. They are not retyped.
 - Town pages other than Carbondale. The other ten towns are listed, not given near-duplicate pages.
 - Deep root watering and specialized fertilization (footer labels only on the current site)
@@ -52,7 +66,9 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The widget is skipped until both exist |
 | `NEXT_PUBLIC_GBP_REVIEW_URL` | Google review link. The review button appears only when set |
 | `NEXT_PUBLIC_GBP_URL` | Google Business Profile URL for footer and Organization `sameAs` |
-| `TRUST_INSURED` / `TRUST_CERT` / `TRUST_FREE_ESTIMATES` | `true` or `false`. Default false hides the trust bar |
+| `TRUST_FREE_ESTIMATES` / `TRUST_RESPONSE_TIMES` / `TRUST_INSURED` / `TRUST_ISA_CERT` | `true` or `false`. Default false. See Claim flags |
+| `TRUST_ISA_CERT_NUMBERS` / `TRUST_ISA_VERIFY_URL` | ISA number text and https verify link. Blank until the owners supply them |
+| `CLAIM_LICENSED_PROVIDER` / `CLAIM_HOURS` / `CLAIM_EMERGENCY` / `CLAIM_EXPERIENCE` / `REVIEWS_SECTION` | `true` or `false`. Default false. See Claim flags |
 | `SALES_SYSTEM_WEBHOOK_URL` / `SALES_SYSTEM_LEAD_TO` | Existing sales system, once it is named |
 | `NEXT_PUBLIC_GA4_ID` | Only if the owners choose GA4 |
 

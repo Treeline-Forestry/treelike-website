@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, FaqList, JsonLd } from "@/components/blocks";
-import { carbondaleFaqs, reviewShots } from "@/lib/content";
+import { carbondaleFaqs } from "@/lib/content";
+import { ReviewsSection } from "@/components/reviews-section";
 import { serviceSchema } from "@/lib/schema";
+import { flags } from "@/lib/flags";
 import { absoluteUrl, business } from "@/lib/site";
 
 const title = "Tree Service in Carbondale | Treeline Forestry";
 const description =
   "Arborist tree services in Carbondale, Colorado from locally owned Treeline Forestry. Call (970) 414-0128.";
+const serviceDescription =
+  "Protect your trees, property, and landscape with professional arborist services from Treeline Forestry. Our ISA Certified Arborists provide knowledgeable tree care designed around the unique conditions of Carbondale and the Roaring Fork Valley.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -19,7 +23,7 @@ export const metadata: Metadata = {
 
 const localServices = [
   { href: "/tree-pruning", name: "Pruning", text: "Professional tree pruning in Carbondale, Colorado, to improve structure, encourage healthy growth, maintain clearances, and reduce safety risks. Our ISA Certified Arborists tailor pruning strategies to local tree conditions and the seasonal challenges of the Roaring Fork Valley." },
-  { href: "/cabling-bracing", name: "Cabling and bracing", text: "Protect structurally vulnerable trees with professional cabling and bracing in Carbondale. Our arborists assess tree structure and install appropriate support systems designed to improve stability and extend the useful life of valuable trees." },
+  { href: "/cabling-bracing", name: "Cabling & Bracing", text: "Protect structurally vulnerable trees with professional cabling and bracing in Carbondale. Our arborists assess tree structure and install appropriate support systems designed to improve stability and extend the useful life of valuable trees." },
   { href: "/plant-health-care", name: "Plant health care", text: "Support healthier, more resilient trees with science-based plant health care in Carbondale. We evaluate soil, nutrition, pests, diseases, and environmental stressors to identify underlying problems and develop targeted treatment strategies." },
   { href: "/tree-risk-assessment", name: "Tree risk assessment and mitigation", text: "Understand potential tree hazards before they become costly problems. Treeline Forestry evaluates structural concerns and site conditions in Carbondale, then recommends practical mitigation strategies that prioritize safety while preserving healthy trees." },
   { href: "/tree-removal", name: "Tree removal", text: "Safe, controlled tree removal in Carbondale using advanced climbing and rigging techniques. Treeline Forestry handles complex removals while prioritizing the safety of your property, surrounding structures, and everyone on the job." },
@@ -34,7 +38,7 @@ export default function CarbondalePage() {
       <JsonLd
         data={serviceSchema({
           name: "Arborist tree services in Carbondale, CO",
-          description,
+          description: serviceDescription,
           path: "/service-areas/carbondale",
         })}
       />
@@ -223,18 +227,18 @@ export default function CarbondalePage() {
           </li>
         </ul>
         <p>
-          Request an itemized quote from the Treeline Forestry team. Providing photos of your trees in advance helps us
-          give you the most accurate estimate before we arrive on site.
+          {flags.trust.responseTimes ? (
+            <>
+              <Link href="/contact">Get an itemized quote within 24 hours</Link> by reaching out to the Treeline
+              Forestry team directly.
+            </>
+          ) : (
+            <>Request an itemized quote from the Treeline Forestry team.</>
+          )}{" "}
+          Providing photos of your trees in advance helps us give you the most accurate estimate before we arrive on
+          site.
         </p>
-        <h2>What our clients say</h2>
-        <p>Google review screenshots from the current site. The words stay in the images.</p>
-        <div className="reviews">
-          {reviewShots.map((shot) => (
-            <figure key={shot.src}>
-              <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="180px" />
-            </figure>
-          ))}
-        </div>
+        <ReviewsSection />
       </div>
       <FaqList faqs={carbondaleFaqs} />
       <section className="band">
@@ -246,6 +250,9 @@ export default function CarbondalePage() {
             <Link href="/contact">Contact</Link> the team to schedule your on-site evaluation, or call{" "}
             <a href={business.phoneTel}>{business.phoneDisplay}</a> to speak with Chris or Frank directly. You can also
             learn more <Link href="/about">about</Link> the co-founders and their credentials before you book.
+            {flags.trust.responseTimes
+              ? " Once you submit a request, a certified arborist will follow up within one business day to confirm your appointment."
+              : null}
           </p>
           <p>
             Treeline Forestry is locally owned, ISA certified, and built around genuine care for the Roaring Fork

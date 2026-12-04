@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { TrustBar } from "@/components/chrome";
 import { FaqList } from "@/components/blocks";
-import { homeFaqs, processSteps, reviewShots, serviceCards, treeSigns } from "@/lib/content";
+import { homeFaqs, processSteps, serviceCards, treeSigns } from "@/lib/content";
+import { ReviewsSection } from "@/components/reviews-section";
 import { business, requestCta, towns } from "@/lib/site";
 
 export default function HomePage() {
@@ -178,27 +179,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <h2>What our clients say</h2>
-          <p>
-            These are the Google review screenshots already published on treelineforestry.com. They are images, not
-            quoted text. A written review link is added when the owners provide it.
-          </p>
-          <div className="reviews">
-            {reviewShots.map((shot) => (
-              <figure key={shot.src}>
-                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="180px" />
-              </figure>
-            ))}
-          </div>
-          <p>
-            <Link href="/reviews">Reviews</Link>
-          </p>
-        </div>
-      </section>
+      <ReviewsSection />
 
-      <FaqList faqs={homeFaqs} />
+      <FaqList faqs={homeFaqs()} />
 
       <section className="band">
         <div className="wrap section">

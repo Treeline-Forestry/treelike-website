@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, FaqList, JsonLd } from "@/components/blocks";
 import { fuelFaqs } from "@/lib/content";
+import { flags, HOURS_LABEL } from "@/lib/flags";
 import { serviceSchema } from "@/lib/schema";
 import { absoluteUrl, business } from "@/lib/site";
 
 const title = "Fuel Mitigation in Carbondale | Treeline Forestry";
 const description =
   "ISA-certified arborists help Aspen, Carbondale, and Snowmass homeowners thin fuels, prune for clearance, and build defensible space. Call (970) 414-0128.";
+const serviceDescription =
+  "Living in the Roaring Fork Valley means living with wildfire risk. Dense vegetation, steep terrain, and homes in the wildland–urban interface make fuel work around structures one of the most practical steps owners can take.";
 const aspenWildfire = "https://www.aspen.gov/1665/Wildfire-Prevention";
 const aspenPolicy = "https://www.aspen.gov/DocumentCenter/View/15743/Wildfire-Mitigation-Policy_July-2024";
 
@@ -24,7 +27,7 @@ export default function FuelPage() {
       <JsonLd
         data={serviceSchema({
           name: "Wildfire fuel mitigation and defensible space",
-          description,
+          description: serviceDescription,
           path: "/fuel-mitigation-defensible-space",
         })}
       />
@@ -63,7 +66,8 @@ export default function FuelPage() {
           leaves your property safer and more defensible.
         </p>
         <p>
-          Call <a href={business.phoneTel}>{business.phoneDisplay}</a> (Monday–Friday, 8am–5pm) or{" "}
+          Call <a href={business.phoneTel}>{business.phoneDisplay}</a>
+          {flags.claims.hours ? ` (${HOURS_LABEL})` : null} or{" "}
           <Link href="/request-service">request a fuel-mitigation consultation</Link>.
         </p>
 
@@ -166,7 +170,10 @@ export default function FuelPage() {
           <li>Contact the Aspen Fire Protection District for a free home assessment.</li>
           <li>Apply for a tree removal permit from Parks and Open Space; include the assessment.</li>
           <li>Meet the City Forester onsite; final determination uses the Wildfire Mitigation Matrix.</li>
-          <li>After the permit, trees may be removed by the homeowner or a licensed tree care provider.</li>
+          <li>
+            After the permit, trees may be removed by the homeowner
+            {flags.claims.licensedProvider ? " or a licensed tree care provider" : ""}.
+          </li>
           <li>If replanting of wildfire- / ignition-resistant trees is required, schedule a Forester inspection when done.</li>
         </ol>
         <p>
@@ -246,10 +253,10 @@ export default function FuelPage() {
         </ol>
         <p>
           Timeline depends on property size, access, permits, and season. We do not promise same-week starts unless
-          capacity and conditions allow. Reach us Monday–Friday, 8am–5pm, to schedule.
+          capacity and conditions allow. Reach us{flags.claims.hours ? ` ${HOURS_LABEL}` : ""} to schedule.
         </p>
       </div>
-      <FaqList faqs={fuelFaqs} />
+      <FaqList faqs={fuelFaqs()} />
       <section className="band">
         <div className="wrap section">
           <h2>Ready to start?</h2>
@@ -258,7 +265,7 @@ export default function FuelPage() {
             <a href={business.phoneTel}>{business.phoneDisplay}</a> or{" "}
             <Link href="/request-service">request a fuel-mitigation consultation</Link>.
           </p>
-          <p>Monday–Friday, 8am–5pm</p>
+          {flags.claims.hours ? <p>{HOURS_LABEL}</p> : null}
           <p>
             <a href="mailto:Paul@treelineforestry.com">Paul@treelineforestry.com</a>
             {" · "}

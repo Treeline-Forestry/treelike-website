@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedTowns.map((town) => `/service-areas/${town.slug}`),
     "/about",
     "/faq",
-    "/reviews",
     "/contact",
     "/request-service",
   ];

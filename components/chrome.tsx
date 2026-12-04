@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { serviceCards } from "@/lib/content";
-import { business, gbpProfileUrl, gbpReviewUrl, publishedTowns, requestCta, trustFlags } from "@/lib/site";
+import { flags, HOURS_LABEL, isaCertDetails } from "@/lib/flags";
+import { business, gbpProfileUrl, googleWriteReviewUrl, publishedTowns, requestCta } from "@/lib/site";
 
 const nav = [
   { href: "/services", label: "Services" },
@@ -63,30 +64,41 @@ export function Header() {
 }
 
 export function TrustBar() {
-  const flags = trustFlags();
-  const items = [
-    flags.insured ? "Insured" : null,
-    flags.cert ? "ISA certification confirmed" : null,
-    flags.freeEstimates ? "Free estimates" : null,
-  ].filter(Boolean);
+  const items: { key: string; text: string; href?: string }[] = [];
+  if (flags.trust.insured) {
+    items.push({ key: "insured", text: "Insured: general liability and workers' comp" });
+  }
+  if (flags.trust.isaCert) {
+    const isa = isaCertDetails();
+    if (isa.numbers) items.push({ key: "isa-numbers", text: isa.numbers });
+    if (isa.verifyUrl) items.push({ key: "isa-verify", text: "ISA verify", href: isa.verifyUrl });
+  }
+  if (flags.trust.freeEstimates) {
+    items.push({ key: "free-estimates", text: "Free estimates" });
+  }
   if (items.length === 0) return null;
   return (
     <p className="trust">
-      {items.map((item) => (
-        <span key={item}>{item}</span>
-      ))}
+      {items.map((item) =>
+        item.href ? (
+          <a key={item.key} href={item.href}>
+            {item.text}
+          </a>
+        ) : (
+          <span key={item.key}>{item.text}</span>
+        ),
+      )}
     </p>
   );
 }
 
 export function Footer() {
-  const review = gbpReviewUrl();
   const profile = gbpProfileUrl();
   return (
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <Image src="/images/logo-stacked.png" alt="" width={168} height={158} />
+          <Image src="/images/logo-stacked.png" alt="Treeline Forestry" width={168} height={158} />
           <p>
             <strong>{business.legalName}</strong>
             <br />
@@ -95,6 +107,7 @@ export function Footer() {
           <p>
             <a href={business.phoneTel}>{business.phoneDisplay}</a>
           </p>
+          {flags.claims.hours ? <p>{HOURS_LABEL}</p> : null}
           {business.emails.map((email) => (
             <p key={email}>
               <a href={`mailto:${email}`}>{email}</a>
@@ -102,13 +115,23 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h2>Services</h2>
+          <h2>Tree Service</h2>
           <ul>
-            {serviceCards.map((service) => (
-              <li key={service.slug}>
-                <Link href={`/${service.slug}`}>{service.name}</Link>
-              </li>
-            ))}
+            {serviceCards
+              .filter((service) => service.slug !== "plant-health-care")
+              .map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/${service.slug}`}>{service.name}</Link>
+                </li>
+              ))}
+          </ul>
+          <h2>Plant Health Care</h2>
+          <ul>
+            <li>
+              <Link href="/plant-health-care">Plant Health Care</Link>
+            </li>
+            <li>Deep Root Watering</li>
+            <li>Specialized Fertilization</li>
           </ul>
         </div>
         <div>
@@ -134,9 +157,6 @@ export function Footer() {
               <Link href="/faq">FAQ</Link>
             </li>
             <li>
-              <Link href="/reviews">Reviews</Link>
-            </li>
-            <li>
               <Link href="/contact">Contact</Link>
             </li>
             <li>
@@ -150,9 +170,11 @@ export function Footer() {
                 <a href={profile}>Google Business Profile</a>
               </li>
             ) : null}
-            {review ? (
+            {flags.reviews.section ? (
               <li>
-                <a href={review}>Review us on Google</a>
+                <a href={googleWriteReviewUrl} target="_blank" rel="noopener">
+                  Leave us a Google review
+                </a>
               </li>
             ) : null}
           </ul>

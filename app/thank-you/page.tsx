@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/blocks";
-import { business } from "@/lib/site";
+import { absoluteUrl, business } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Thank You | Treeline Forestry" },
+  description: "Thank you for contacting Treeline Forestry.",
   robots: { index: false, follow: false },
+  alternates: { canonical: absoluteUrl("/thank-you") },
 };
 
 export default function ThankYouPage() {

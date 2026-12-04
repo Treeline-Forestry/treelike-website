@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/blocks";
 import { QuoteForm } from "@/components/quote-form";
+import { flags, HOURS_LABEL } from "@/lib/flags";
 import { absoluteUrl, business, requestCta, towns } from "@/lib/site";
 
 const title = "Contact Treeline Forestry | Carbondale";
@@ -39,6 +40,7 @@ export default function ContactPage() {
               Call {business.phoneDisplay}
             </a>
           </p>
+          {flags.claims.hours ? <p>{HOURS_LABEL}</p> : null}
           {business.emails.map((email) => (
             <p key={email}>
               <a href={`mailto:${email}`}>{email}</a>

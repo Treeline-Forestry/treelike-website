@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      { source: "/home", destination: "/", permanent: true },
       { source: "/home-1", destination: "/", permanent: true },
       { source: "/services-2", destination: "/fuel-mitigation-defensible-space", permanent: true },
       { source: "/tree-services-in-carbondale", destination: "/service-areas/carbondale", permanent: true },

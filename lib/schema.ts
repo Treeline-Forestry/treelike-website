@@ -1,12 +1,15 @@
+import { flags, openingHoursSpecification } from "@/lib/flags";
 import { business, gbpProfileUrl, siteUrl, towns } from "@/lib/site";
 import type { Faq } from "@/lib/content";
 
 export function areaServed() {
-  return towns.map((town) => ({
-    "@type": "City",
-    name: town.name,
-    containedInPlace: { "@type": "State", name: "Colorado" },
-  }));
+  return [
+    ...towns.map((town) => ({
+      "@type": "City",
+      name: town.name,
+    })),
+    { "@type": "Place", name: "Roaring Fork Valley" },
+  ];
 }
 
 export function sameAs() {
@@ -26,8 +29,8 @@ export function localBusiness() {
     telephone: business.phoneSchema,
     image: `${siteUrl}/images/logo.png`,
     logo: `${siteUrl}/images/logo.png`,
-    // No streetAddress. Owner decision, Dec 4, 2026: service area only.
     areaServed: areaServed(),
+    ...(flags.claims.hours ? { openingHoursSpecification } : {}),
     sameAs: sameAs(),
     description:
       "Treeline Forestry provides tree pruning, removal, plant health care, cabling and bracing, fuel mitigation, risk assessment, storm response, and arborist consultation in Carbondale and the Roaring Fork Valley.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Breadcrumbs, JsonLd } from "@/components/blocks";
-import { founders } from "@/lib/content";
+import { founderProfiles } from "@/lib/content";
 import { personSchema } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -30,13 +30,12 @@ export default function AboutPage() {
           <h1>About Treeline Forestry</h1>
           <p className="lead">
             Treeline Forestry is locally owned in Carbondale / the Roaring Fork Valley by Chris DePriest and Frank
-            Houpt. Credentials below are repeated as written on the current site. Certification numbers are not
-            published.
+            Houpt.
           </p>
         </div>
       </header>
       <div className="wrap founders section">
-        {founders.map((founder) => (
+        {founderProfiles().map((founder) => (
           <section className="founder" key={founder.name}>
             <JsonLd
               data={personSchema({
@@ -63,7 +62,6 @@ export default function AboutPage() {
         ))}
       </div>
       <div className="wrap section">
-        <h2>Badges shown on the current site</h2>
         <div className="cta-row">
           <Image
             src="/images/badge-chapter.png"
@@ -73,10 +71,6 @@ export default function AboutPage() {
           />
           <Image src="/images/badge-arborist.png" alt="ISA Certified Arborist badge" width={197} height={280} />
         </div>
-        <p className="note">
-          [NEEDS OWNER INPUT] Permission to publish the founders&apos; Forest Composition Report and project case
-          studies (town, species, problem, solution) on this site.
-        </p>
       </div>
     </article>
   );

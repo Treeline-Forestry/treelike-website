@@ -27,8 +27,10 @@ export default function ServiceAreasPage() {
           />
           <h1>Service areas</h1>
           <p className="lead">
-            Treeline Forestry provides professional arborist and tree care services throughout the Roaring Fork Valley.
-            The homepage lists these 11 communities. Carbondale is the town with its own page today.
+            Treeline Forestry provides professional tree care services for residential and commercial properties
+            throughout the Roaring Fork Valley. From routine pruning and tree health management to tree removal and
+            wildfire fuel mitigation, our team helps property owners care for their trees and maintain safer, healthier
+            outdoor spaces across the mountain communities we serve.
           </p>
         </div>
       </header>
@@ -37,18 +39,10 @@ export default function ServiceAreasPage() {
           {towns.map((town) => (
             <li className="card" key={town.slug}>
               <h2>{town.name}</h2>
-              {town.published ? (
-                <Link href={`/service-areas/${town.slug}`}>Tree service in {town.name}</Link>
-              ) : (
-                <p>Listed in the service area. A local page waits on owner detail for species, permits, and typical jobs.</p>
-              )}
+              {town.published ? <Link href={`/service-areas/${town.slug}`}>Tree service in {town.name}</Link> : null}
             </li>
           ))}
         </ul>
-        <p className="note">
-          [NEEDS OWNER INPUT] Local species, permits, and typical jobs for Aspen, Snowmass Village, Basalt, El Jebel,
-          Glenwood Springs, and the other towns besides Carbondale.
-        </p>
         <p>
           <a href={business.phoneTel}>Call {business.phoneDisplay}</a> if you are not sure your address is in range.
         </p>

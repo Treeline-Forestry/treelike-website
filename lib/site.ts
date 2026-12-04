@@ -1,12 +1,13 @@
+import { flags } from "@/lib/flags";
+
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.treelineforestry.com"
 ).replace(/\/$/, "");
 
 /**
  * Street address is intentionally omitted.
- * Owner decision, Dec 4, 2026: do not display 888 Hwy 133.
- * The Google Business Profile hides the address. Publish the business name,
- * phone, and service area only. Do not add a map embed or streetAddress.
+ * Publish the business name, phone, and service area only.
+ * Do not add a map embed or streetAddress.
  */
 export const business = {
   name: "Treeline Forestry",
@@ -44,9 +45,10 @@ export const publishedTowns = towns.filter((town) => town.published);
 
 export function trustFlags() {
   return {
-    insured: process.env.TRUST_INSURED === "true",
-    cert: process.env.TRUST_CERT === "true",
-    freeEstimates: process.env.TRUST_FREE_ESTIMATES === "true",
+    insured: flags.trust.insured,
+    cert: flags.trust.isaCert,
+    freeEstimates: flags.trust.freeEstimates,
+    responseTimes: flags.trust.responseTimes,
   };
 }
 
@@ -55,9 +57,15 @@ export function requestCta() {
   return trustFlags().freeEstimates ? "Free estimate" : "Request Service";
 }
 
+/** Read published Google reviews. Not the write-a-review link. */
+export const googleReadReviewsUrl =
+  "https://www.google.com/maps/place/?q=place_id:ChIJjT96IE5KeEoRkMiBbyGgkhY";
+
+/** Leave a Google review. Never use this as the read-reviews link. */
+export const googleWriteReviewUrl = "https://g.page/r/CZDIgW8hoJIWEAI/review";
+
 export function gbpReviewUrl() {
-  const url = process.env.NEXT_PUBLIC_GBP_REVIEW_URL?.trim();
-  return url && url.startsWith("http") ? url : null;
+  return googleWriteReviewUrl;
 }
 
 export function gbpProfileUrl() {

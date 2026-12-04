@@ -4,6 +4,7 @@ import { Breadcrumbs, JsonLd } from "@/components/blocks";
 import type { ServicePage } from "@/lib/content";
 import { serviceCards } from "@/lib/content";
 import { serviceSchema } from "@/lib/schema";
+import { flags } from "@/lib/flags";
 import { business, requestCta } from "@/lib/site";
 
 export function ServiceView({ service }: { service: ServicePage }) {
@@ -13,7 +14,7 @@ export function ServiceView({ service }: { service: ServicePage }) {
       <JsonLd
         data={serviceSchema({
           name: service.name,
-          description: service.description,
+          description: service.summary,
           path: `/${service.slug}`,
         })}
       />
@@ -42,6 +43,15 @@ export function ServiceView({ service }: { service: ServicePage }) {
         </header>
         <div className="wrap split section">
           <div className="prose">
+            {flags.claims.emergency && service.slug === "storm-emergency-tree-service" ? (
+              <p>Treeline Forestry offers after-hours emergency response for storm damage.</p>
+            ) : null}
+            {service.slug === "plant-health-care" ? (
+              <ul>
+                <li>Deep Root Watering</li>
+                <li>Specialized Fertilization</li>
+              </ul>
+            ) : null}
             {service.blocks.map((block) => (
               <section key={block.heading || block.paragraphs[0].slice(0, 24)}>
                 {block.heading ? <h2>{block.heading}</h2> : null}

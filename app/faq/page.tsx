@@ -33,9 +33,9 @@ export default function FaqPage() {
           </p>
         </div>
       </header>
-      <FaqList faqs={fuelFaqs} title="Fuel mitigation" includeSchema={false} />
+      <FaqList faqs={fuelFaqs()} title="Fuel mitigation" includeSchema={false} />
       <FaqList faqs={carbondaleFaqs} title="Carbondale" includeSchema={false} />
-      <JsonLd data={faqSchema(allFaqs)} />
+      <JsonLd data={faqSchema(allFaqs())} />
     </article>
   );
 }

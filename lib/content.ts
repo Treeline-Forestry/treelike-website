@@ -1,3 +1,5 @@
+import { EXPERIENCE_LINE, flags, HOURS_LABEL } from "@/lib/flags";
+
 export type Faq = { question: string; answer: string; group: "Fuel mitigation" | "Carbondale" };
 
 export type ServiceBlock = { heading?: string; paragraphs: string[] };
@@ -14,7 +16,7 @@ export type ServicePage = {
   blocks: ServiceBlock[];
 };
 
-export const fuelFaqs: Faq[] = [
+const fuelFaqSource: Faq[] = [
   {
     group: "Fuel mitigation",
     question: "WHAT IS DEFENSIBLE SPACE?",
@@ -25,7 +27,7 @@ export const fuelFaqs: Faq[] = [
     group: "Fuel mitigation",
     question: "DO I NEED A PERMIT TO REMOVE TREES FOR WILDFIRE MITIGATION IN ASPEN?",
     answer:
-      "Inside City of Aspen limits, standalone wildfire-related tree removals generally follow a free Aspen Fire assessment, a Parks and Open Space tree-removal permit, and a City Forester determination. Outside city limits, rules may differ—check your jurisdiction before cutting. Treeline can perform permitted work as a licensed tree care provider; we do not issue the permit.",
+      "Inside City of Aspen limits, standalone wildfire-related tree removals generally follow a free Aspen Fire assessment, a Parks and Open Space tree-removal permit, and a City Forester determination. Outside city limits, rules may differ—check your jurisdiction before cutting. We do not issue the permit.",
   },
   {
     group: "Fuel mitigation",
@@ -37,7 +39,7 @@ export const fuelFaqs: Faq[] = [
     group: "Fuel mitigation",
     question: "ARE YOUR ARBORISTS ISA-CERTIFIED?",
     answer:
-      "Yes. Chris DePriest is an ISA Certified Arborist and Certified Treecare Safety Professional (CTSP) with 10+ years in the industry and years in the Roaring Fork Valley. Frank Houpt is a certified arborist raised in the valley. See our About page.",
+      "Yes. Chris DePriest is an ISA Certified Arborist and Certified Treecare Safety Professional (CTSP). Frank Houpt is a certified arborist raised in the valley. See our About page.",
   },
   {
     group: "Fuel mitigation",
@@ -61,7 +63,7 @@ export const fuelFaqs: Faq[] = [
     group: "Fuel mitigation",
     question: "HOW DO I REQUEST FUEL MITIGATION SERVICE?",
     answer:
-      "Call (970) 414-0128 Monday–Friday, 8am–5pm, use our request service form, or email Paul@treelineforestry.com, Chris@treelineforestry.com, or Frank@treelineforestry.com. Bring any Aspen Fire or Collaborative assessment if you already have one.",
+      "Call (970) 414-0128, use our request service form, or email Paul@treelineforestry.com, Chris@treelineforestry.com, or Frank@treelineforestry.com. Bring any Aspen Fire or Collaborative assessment if you already have one.",
   },
 ];
 
@@ -98,14 +100,43 @@ export const carbondaleFaqs: Faq[] = [
   },
 ];
 
-export const allFaqs: Faq[] = [...fuelFaqs, ...carbondaleFaqs];
+const permitLicensed = "Treeline can perform permitted work as a licensed tree care provider; ";
 
-export const homeFaqs: Faq[] = [
-  fuelFaqs[4],
-  fuelFaqs[3],
-  fuelFaqs[0],
-  carbondaleFaqs[1],
-];
+export function fuelFaqs(): Faq[] {
+  return fuelFaqSource.map((faq) => {
+    if (
+      flags.claims.licensedProvider &&
+      faq.question === "DO I NEED A PERMIT TO REMOVE TREES FOR WILDFIRE MITIGATION IN ASPEN?"
+    ) {
+      return {
+        ...faq,
+        answer: faq.answer.replace("We do not issue the permit.", `${permitLicensed}we do not issue the permit.`),
+      };
+    }
+    if (flags.claims.hours && faq.question === "HOW DO I REQUEST FUEL MITIGATION SERVICE?") {
+      return {
+        ...faq,
+        answer: faq.answer.replace("Call (970) 414-0128,", `Call (970) 414-0128 ${HOURS_LABEL},`),
+      };
+    }
+    if (flags.claims.experience && faq.question === "ARE YOUR ARBORISTS ISA-CERTIFIED?") {
+      return {
+        ...faq,
+        answer: `Yes. Chris DePriest, ${EXPERIENCE_LINE}. Frank Houpt is a certified arborist raised in the valley. See our About page.`,
+      };
+    }
+    return faq;
+  });
+}
+
+export function allFaqs(): Faq[] {
+  return [...fuelFaqs(), ...carbondaleFaqs];
+}
+
+export function homeFaqs(): Faq[] {
+  const fuel = fuelFaqs();
+  return [fuel[4], fuel[3], fuel[0], carbondaleFaqs[1]];
+}
 
 export const processSteps = [
   { n: "01", title: "Consultation & assessment", text: "Discuss your goals and property conditions." },
@@ -130,15 +161,25 @@ export const treeSigns = [
   },
 ];
 
+const chrisWithoutYears =
+  "As a Certified Arborist and Certified Treecare Safety Professional, I help homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.";
+
+const chrisWithExperience = `${EXPERIENCE_LINE.charAt(0).toUpperCase()}${EXPERIENCE_LINE.slice(1)}. I help homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.`;
+
+export function founderProfiles() {
+  if (!flags.claims.experience) return founders;
+  return founders.map((founder) =>
+    founder.name === "Chris DePriest" ? { ...founder, paragraphs: [chrisWithExperience] } : founder,
+  );
+}
+
 export const founders = [
   {
     name: "Chris DePriest",
     role: "Co-founder | Arborist",
     jobTitle: "Co-founder and Arborist",
     image: { src: "/images/chris.jpg", width: 1000, height: 1011, alt: "Chris DePriest, co-founder of Treeline Forestry" },
-    paragraphs: [
-      "As a Certified Arborist and Certified Treecare Safety Professional I hold over a decade of experience in the industry. I’ve spent the last five years in the Roaring Fork Valley helping homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.",
-    ],
+    paragraphs: [chrisWithoutYears],
   },
   {
     name: "Frank Houpt",
@@ -249,7 +290,7 @@ export const detailServices: ServicePage[] = [
     title: "Cabling & Bracing in Carbondale | Treeline Forestry",
     description:
       "Cabling and bracing to support vulnerable trees in Carbondale and the Roaring Fork Valley, with inspection and maintenance. Call (970) 414-0128.",
-    h1: "Cabling and bracing in Carbondale and the Roaring Fork Valley",
+    h1: "Cabling & Bracing in Carbondale and the Roaring Fork Valley",
     summary:
       "Some structurally vulnerable trees may benefit from additional support. Our arborists assess tree structure, explain available options, and recommend suitable cabling or bracing where appropriate.",
     icon: "/images/icons/cabling.png",
@@ -310,7 +351,6 @@ export const detailServices: ServicePage[] = [
     blocks: [
       {
         paragraphs: [
-          "Treeline understands what the term, ‘Emergency,’ means and will prioritize your emergency needs. Whether a tree is resting on your structure, blocking your roadway, has uprooted and failed on your property or is actively failing, Treeline has the expertise necessary to resolve the situation. If you have an emergency tree situation give us a call and we will get a response team on it right away.",
           "When severe weather damages a tree, Treeline Forestry provides responsive emergency tree services in Carbondale and the Roaring Fork Valley. We address fallen, hazardous, or actively failing trees and work to make affected properties safe.",
         ],
       },
