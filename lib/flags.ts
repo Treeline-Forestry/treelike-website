@@ -1,6 +1,9 @@
 /**
- * Trust and claim flags. Every flag is off unless its env var is the string "true".
- * Owner confirmation is still pending, so this branch leaves them all false.
+ * Trust and claim flags.
+ * Approved claims default on. Set that env var to "false" to hide one.
+ * Unapproved claims stay off unless the env var is "true".
+ * Approved on Dec 4, 2026: free estimates, hours, emergency response,
+ * insured, and the experience line.
  *
  * trust.freeEstimates     TRUST_FREE_ESTIMATES
  *   Header (and other request buttons) say "Free estimate", and the trust bar
@@ -32,8 +35,19 @@
  *   and a separate leave-a-review link. Off keeps /reviews noindex and out of the sitemap.
  */
 
+const defaultOn = new Set([
+  "TRUST_FREE_ESTIMATES",
+  "TRUST_INSURED",
+  "CLAIM_HOURS",
+  "CLAIM_EMERGENCY",
+  "CLAIM_EXPERIENCE",
+]);
+
 function enabled(name: string) {
-  return process.env[name] === "true";
+  const value = process.env[name];
+  if (value === "false") return false;
+  if (value === "true") return true;
+  return defaultOn.has(name);
 }
 
 function clean(value: string | undefined) {

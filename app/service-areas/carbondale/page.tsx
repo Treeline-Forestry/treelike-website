@@ -169,7 +169,7 @@ export default function CarbondalePage() {
         <h2>What to look for before hiring an arborist in Carbondale</h2>
         <p>
           The Roaring Fork Valley has no shortage of people willing to cut trees. The difference between a certified
-          arborist and an unlicensed crew with a chainsaw is the difference between a tree that thrives for another 30
+          arborist and a crew without certification is the difference between a tree that thrives for another 30
           years and one that slowly declines due to improper cuts, over-pruning, or missed disease. Here is what to
           verify before you hire anyone:
         </p>

@@ -74,7 +74,7 @@ export function TrustBar() {
     if (isa.verifyUrl) items.push({ key: "isa-verify", text: "ISA verify", href: isa.verifyUrl });
   }
   if (flags.trust.freeEstimates) {
-    items.push({ key: "free-estimates", text: "Free estimates" });
+    items.push({ key: "free-estimates", text: "Free estimate" });
   }
   if (items.length === 0) return null;
   return (

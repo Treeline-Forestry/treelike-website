@@ -164,7 +164,7 @@ export const treeSigns = [
 const chrisWithoutYears =
   "As a Certified Arborist and Certified Treecare Safety Professional, I help homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.";
 
-const chrisWithExperience = `${EXPERIENCE_LINE.charAt(0).toUpperCase()}${EXPERIENCE_LINE.slice(1)}. I help homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.`;
+const chrisWithExperience = `${EXPERIENCE_LINE}. I help homeowners and property managers with their tree needs. Faith, family, friends, and climbing a good tree are at the heart of who I am. I am also a competitive tree climber, participating in the annual Rocky Mountain Chapter climbing competition of the ISA. My wife, Susanna, and I have three children. We love camping, hunting, fishing, and getting some sweet turns at the locals ski resort.`;
 
 export function founderProfiles() {
   if (!flags.claims.experience) return founders;

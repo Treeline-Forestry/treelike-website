@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Oswald } from "next/font/google";
-import { Footer, Header, StickyCta, UtilityBar } from "@/components/chrome";
+import { Footer, Header, StickyCta, TrustBar, UtilityBar } from "@/components/chrome";
 import { JsonLd } from "@/components/blocks";
 import { rootGraph } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
@@ -32,6 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <UtilityBar />
         <Header />
+        <div className="wrap">
+          <TrustBar />
+        </div>
         <main id="main">{children}</main>
         <Footer />
         <StickyCta />

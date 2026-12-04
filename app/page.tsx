@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { TrustBar } from "@/components/chrome";
 import { FaqList } from "@/components/blocks";
 import { homeFaqs, processSteps, serviceCards, treeSigns } from "@/lib/content";
 import { ReviewsSection } from "@/components/reviews-section";
@@ -46,7 +45,6 @@ export default function HomePage() {
               Call {business.phoneDisplay}
             </a>
           </div>
-          <TrustBar />
         </div>
       </section>
 

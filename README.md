@@ -22,7 +22,7 @@ The street address is omitted. The site shows the business name, phone (970) 414
 
 ## Claim flags
 
-All of these live in `lib/flags.ts` and default **off**. Set the env var to the string `true` to publish that claim. This branch leaves every flag false.
+All of these live in `lib/flags.ts`. Chris DePriest approved free estimates, hours, emergency response, insured, and the experience line on Dec 4, 2026. Those five default on. Set the env var to `false` to hide one. The others stay off unless the env var is `true`.
 
 | Flag | Env var | What it shows when true |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ These also stay off the preview until the owners confirm them:
 - The Carbondale price range
 - Google review text. The four review screenshots stay images. They are not retyped.
 - Town pages other than Carbondale. The other ten towns are listed, not given near-duplicate pages.
-- Deep root watering and specialized fertilization (footer labels only on the current site)
+- Deep Root Watering and Specialized Fertilization are names under Plant Health Care, not separate pages
 - The Forest Composition Report and case studies
 
 ## Environment variables
