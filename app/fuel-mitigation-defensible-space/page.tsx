@@ -97,6 +97,7 @@ export default function FuelPage() {
           Distances below align with City of Aspen wildfire mitigation policy and commonly cited CSFS / Firewise
           guidance. Confirm requirements for your jurisdiction on the agency page.
         </p>
+        <div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -129,6 +130,7 @@ export default function FuelPage() {
             </tr>
           </tbody>
         </table>
+        </div>
         <p>
           Ladder fuels are low branches, shrubs, and brush that can carry fire from the ground into tree crowns.
           Raising crowns where appropriate, thinning understory, and breaking vertical fuel chains are core parts of

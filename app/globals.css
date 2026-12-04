@@ -34,7 +34,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 4.4rem); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1rem; }
-.wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.wrap { width: min(1120px, calc(100% - 2rem)); min-width: 0; margin-inline: auto; }
 .skip {
   position: absolute;
   left: 1rem;
@@ -191,8 +191,10 @@ button.btn:disabled { opacity: 0.65; }
 .faq summary { cursor: pointer; padding: 0.8rem 0; text-transform: none; letter-spacing: 0; font-family: var(--font-body), sans-serif; font-weight: 650; }
 .faq details p { color: var(--muted); }
 
-.prose { max-width: 46rem; }
+.prose { max-width: 46rem; min-width: 0; }
 .prose h2 { margin-top: 1.6rem; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.table-scroll table { width: max-content; min-width: 100%; }
 table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; }
 th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-family: var(--font-display), sans-serif; text-transform: uppercase; font-weight: 500; }
@@ -206,6 +208,18 @@ th { font-family: var(--font-display), sans-serif; text-transform: uppercase; fo
 
 .form { display: grid; gap: 0.9rem; }
 .form label { display: grid; gap: 0.3rem; font-weight: 650; }
+.req { color: var(--forest); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .form input, .form select, .form textarea {
   font: inherit;
   width: 100%;

@@ -59,6 +59,7 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
+      <p>* required</p>
       <div className="honeypot" aria-hidden="true">
         <label>
           Company website
@@ -67,8 +68,11 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
       </div>
       <div className="row">
         <label>
-          First name
-          <input name="first_name" autoComplete="given-name" required />
+          <span>
+            First name <span aria-hidden="true">*</span>
+            <span className="sr-only"> required</span>
+          </span>
+          <input name="first_name" autoComplete="given-name" required aria-required="true" />
         </label>
         <label>
           Last name
@@ -77,8 +81,11 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
       </div>
       <div className="row">
         <label>
-          Phone
-          <input name="phone" type="tel" autoComplete="tel" required />
+          <span>
+            Phone <span aria-hidden="true">*</span>
+            <span className="sr-only"> required</span>
+          </span>
+          <input name="phone" type="tel" autoComplete="tel" required aria-required="true" />
         </label>
         <label>
           Email
@@ -86,13 +93,19 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </label>
       </div>
       <label>
-        Property address
-        <input name="property_address" autoComplete="street-address" required />
+        <span>
+          Property address <span aria-hidden="true">*</span>
+          <span className="sr-only"> required</span>
+        </span>
+        <input name="property_address" autoComplete="street-address" required aria-required="true" />
       </label>
       <div className="row">
         <label>
-          Town
-          <select name="town" required defaultValue="">
+          <span>
+            Town <span aria-hidden="true">*</span>
+            <span className="sr-only"> required</span>
+          </span>
+          <select name="town" required aria-required="true" defaultValue="">
             <option value="" disabled>
               Choose a town
             </option>
@@ -103,8 +116,11 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
           </select>
         </label>
         <label>
-          Service
-          <select name="service" required defaultValue="">
+          <span>
+            Service <span aria-hidden="true">*</span>
+            <span className="sr-only"> required</span>
+          </span>
+          <select name="service" required aria-required="true" defaultValue="">
             <option value="" disabled>
               Choose a service
             </option>
@@ -115,8 +131,11 @@ export function QuoteForm({ turnstileSiteKey }: { turnstileSiteKey: string }) {
         </label>
       </div>
       <label>
-        Urgency
-        <select name="urgency" required defaultValue="">
+        <span>
+          Urgency <span aria-hidden="true">*</span>
+          <span className="sr-only"> required</span>
+        </span>
+        <select name="urgency" required aria-required="true" defaultValue="">
           <option value="" disabled>
             How soon do you need help?
           </option>
