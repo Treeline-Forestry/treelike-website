@@ -13,6 +13,10 @@ const serviceDescription =
   "Living in the Roaring Fork Valley means living with wildfire risk. Dense vegetation, steep terrain, and homes in the wildland–urban interface make fuel work around structures one of the most practical steps owners can take.";
 const aspenWildfire = "https://www.aspen.gov/1665/Wildfire-Prevention";
 const aspenPolicy = "https://www.aspen.gov/DocumentCenter/View/15743/Wildfire-Mitigation-Policy_July-2024";
+const aspenFire = "https://www.aspenfire.com/wildfire-mitigation";
+const mitigationAssistance = "https://www.rfvwildfire.org/our-work/mitigation-assistance-program";
+const coloradoDfpc = "https://dfpc.colorado.gov/colorado-wildfire-resiliency-code";
+const rfvWildfire = "https://www.rfvwildfire.org";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -190,12 +194,13 @@ export default function FuelPage() {
         <p>
           Seasonal note: Aspen Fire states assessments are not available November 1 – April 30. Confirm signup windows
           on the live AFPD page. For some tree-removal requests, AFPD directs callers to City Forestry first, then
-          Prevention—follow the latest steps on <a href={aspenWildfire}>aspen.gov</a> and Aspen Fire. Treeline can
+          Prevention—follow the latest steps on <a href={aspenWildfire}>aspen.gov</a> and{" "}
+          <a href={aspenFire}>Aspen Fire</a>. Treeline can
           coordinate implementation once you have, or while you pursue, the official assessment.
         </p>
         <h3>Roaring Fork Valley Wildfire Collaborative</h3>
         <p>
-          The Mitigation Assistance Program supports property owners and community groups with vegetative fuels
+          The <a href={mitigationAssistance}>Mitigation Assistance Program</a> supports property owners and community groups with vegetative fuels
           reduction, home ignition zone work, community chipping, and larger projects.
         </p>
         <p>
@@ -203,7 +208,7 @@ export default function FuelPage() {
           match reduction may apply). Strong applications prioritize 0–5 ft, then out toward 30 ft. Free confidential
           home assessments are available through local fire partners (Aspen, Roaring Fork, Carbondale & Rural, Glenwood
           Springs), Eagle County (Eagle portion of RFV), or West Region Wildfire Council (Marble / Gunnison). See{" "}
-          <a href="https://rfvwildfire.org">RFVWildfire.org</a> for current award figures.
+          <a href={rfvWildfire}>RFVWildfire.org</a> for current award figures.
         </p>
         <h3>Colorado Wildfire Resiliency Code (Aspen context)</h3>
         <p>
@@ -214,6 +219,9 @@ export default function FuelPage() {
         <p>
           Landscape bullets include noncombustible / ignition-resistant materials in 0–5 ft, pruning clearances in 5–30
           ft, and noncombustible / ignition-resistant fences within eight feet of a structure.
+        </p>
+        <p>
+          Overview: <a href={coloradoDfpc}>Colorado DFPC</a>.
         </p>
         <h2>Insurance letters, HOAs and property managers</h2>
         <p>
