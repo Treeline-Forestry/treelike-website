@@ -4,9 +4,9 @@ import { Breadcrumbs } from "@/components/blocks";
 import { detailServices, fuelCard } from "@/lib/content";
 import { absoluteUrl, requestCta } from "@/lib/site";
 
-const title = "Tree Services in Carbondale | Treeline Forestry";
+const title = "Tree Services | Treeline Forestry, Roaring Fork Valley";
 const description =
-  "Tree pruning, removal, plant health care, cabling and bracing, fuel mitigation, risk assessment, storm response, and consultation from Treeline Forestry.";
+  "Treeline Forestry tree care services in the Roaring Fork Valley: pruning, removal, plant health care, cabling and bracing, fuel mitigation and risk assessment.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -32,7 +32,7 @@ export default function ServicesPage() {
               { name: "Services", href: "/services" },
             ]}
           />
-          <h1>Our services</h1>
+          <h1>Our Tree Care Services</h1>
           <p className="lead">
             Pruning, tree removal, cabling and bracing, fuel mitigation, plant health care, consultation, tree risk
             assessment and mitigation, and storm damage and emergency response.

@@ -5,9 +5,9 @@ import { QuoteForm } from "@/components/quote-form";
 import { flags, HOURS_LABEL } from "@/lib/flags";
 import { absoluteUrl, business, requestCta, towns } from "@/lib/site";
 
-const title = "Contact Treeline Forestry | Carbondale";
+const title = "Contact Us | Treeline Forestry, Carbondale, CO";
 const description =
-  "Call Treeline Forestry at (970) 414-0128 or email Chris, Frank, or Paul. Serving Carbondale and the Roaring Fork Valley.";
+  "Contact Treeline Forestry in Carbondale, CO. Call (970) 414-0128 or email Chris, Frank or Paul to talk about tree care for your Roaring Fork Valley property.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -27,7 +27,7 @@ export default function ContactPage() {
               { name: "Contact", href: "/contact" },
             ]}
           />
-          <h1>Contact us</h1>
+          <h1>Contact Treeline Forestry</h1>
           <p className="lead">
             Treeline Forestry serves {business.area}. For a storm-damaged, fallen, or actively failing tree, call.
           </p>

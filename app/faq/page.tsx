@@ -4,9 +4,9 @@ import { allFaqs, carbondaleFaqs, fuelFaqs } from "@/lib/content";
 import { faqSchema } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
-const title = "Tree Care FAQ | Treeline Forestry";
+const title = "Tree Care FAQ, Roaring Fork Valley | Treeline Forestry";
 const description =
-  "Answers from Treeline Forestry on defensible space, Aspen permits, service area, pests, and what to expect from tree work in Carbondale and the Roaring Fork Valley.";
+  "Answers to common questions about tree care, defensible space and wildfire fuel mitigation in Carbondale and the Roaring Fork Valley from Treeline Forestry.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -26,7 +26,7 @@ export default function FaqPage() {
               { name: "FAQ", href: "/faq" },
             ]}
           />
-          <h1>Frequently asked questions</h1>
+          <h1>Tree Care FAQs for the Roaring Fork Valley</h1>
           <p className="lead">
             Thirteen questions already published on the site: eight from the fuel mitigation page and five from the
             Carbondale page.

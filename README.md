@@ -64,7 +64,7 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `SMTP_PASS` | App password. Set in Vercel only |
 | `LEAD_FROM` | From address. Blank uses `SMTP_USER` |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The widget is skipped until both exist |
-| `NEXT_PUBLIC_GBP_REVIEW_URL` | Google review link. The review button appears only when set |
+| `NEXT_PUBLIC_GBP_REVIEW_URL` | Optional override for the footer leave-a-review link. Blank uses `https://g.page/r/CZDIgW8hoJIWEAI/review` |
 | `NEXT_PUBLIC_GBP_URL` | Google Business Profile URL for footer and Organization `sameAs` |
 | `TRUST_FREE_ESTIMATES` / `TRUST_RESPONSE_TIMES` / `TRUST_INSURED` / `TRUST_ISA_CERT` | `true` or `false`. Default false. See Claim flags |
 | `TRUST_ISA_CERT_NUMBERS` / `TRUST_ISA_VERIFY_URL` | ISA number text and https verify link. Blank until the owners supply them |

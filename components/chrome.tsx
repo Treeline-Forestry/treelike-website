@@ -100,7 +100,7 @@ export function Footer() {
         <div>
           <Image src="/images/logo-stacked.png" alt="Treeline Forestry" width={168} height={158} />
           <p>
-            <strong>{business.legalName}</strong>
+            <strong>{business.name}</strong>
             <br />
             {business.area}
           </p>
@@ -170,13 +170,11 @@ export function Footer() {
                 <a href={profile}>Google Business Profile</a>
               </li>
             ) : null}
-            {flags.reviews.section ? (
-              <li>
-                <a href={googleWriteReviewUrl} target="_blank" rel="noopener">
-                  Leave us a Google review
-                </a>
-              </li>
-            ) : null}
+            <li>
+              <a href={googleWriteReviewUrl()} target="_blank" rel="noopener">
+                Leave us a Google review
+              </a>
+            </li>
           </ul>
         </div>
       </div>

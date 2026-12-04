@@ -61,11 +61,17 @@ export function requestCta() {
 export const googleReadReviewsUrl =
   "https://www.google.com/maps/place/?q=place_id:ChIJjT96IE5KeEoRkMiBbyGgkhY";
 
-/** Leave a Google review. Never use this as the read-reviews link. */
-export const googleWriteReviewUrl = "https://g.page/r/CZDIgW8hoJIWEAI/review";
+/** Leave-a-review link. Code default; NEXT_PUBLIC_GBP_REVIEW_URL overrides it. */
+export const defaultGoogleWriteReviewUrl = "https://g.page/r/CZDIgW8hoJIWEAI/review";
+
+export function googleWriteReviewUrl() {
+  const override = process.env.NEXT_PUBLIC_GBP_REVIEW_URL?.trim();
+  if (override && override.startsWith("https://")) return override;
+  return defaultGoogleWriteReviewUrl;
+}
 
 export function gbpReviewUrl() {
-  return googleWriteReviewUrl;
+  return googleWriteReviewUrl();
 }
 
 export function gbpProfileUrl() {

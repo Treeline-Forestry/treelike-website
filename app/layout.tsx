@@ -11,15 +11,15 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { absolute: "Tree Care in Carbondale | Treeline Forestry" },
+  title: { absolute: "Tree Care in Roaring Fork Valley | Treeline Forestry" },
   description:
-    "Treeline Forestry provides tree pruning, removal, plant health care, and fuel mitigation in Carbondale and the Roaring Fork Valley. Call (970) 414-0128.",
+    "Professional tree care in the Roaring Fork Valley from Treeline Forestry in Carbondale, CO: pruning, removal, plant health care and wildfire fuel mitigation.",
   alternates: { canonical: siteUrl },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Treeline Forestry",
-    images: [{ url: "/images/hero.jpg", width: 1600, height: 899, alt: "Climber working in a Roaring Fork Valley tree" }],
+    images: [{ url: "/images/hero.jpg", width: 1600, height: 899, alt: "Arborist climbing a tall tree with climbing rope and harness against a blue sky" }],
   },
 };
 

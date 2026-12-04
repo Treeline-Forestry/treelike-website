@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/blocks";
 import { absoluteUrl, business, towns } from "@/lib/site";
 
-const title = "Service Areas | Treeline Forestry";
+const title = "Roaring Fork Valley Service Areas | Treeline Forestry";
 const description =
-  "Treeline Forestry serves Carbondale, Aspen, Snowmass Village, Basalt, El Jebel, Glenwood Springs, and the rest of the Roaring Fork Valley. Call (970) 414-0128.";
+  "Treeline Forestry is a Carbondale, CO tree care company serving Aspen, Snowmass Village, Basalt, El Jebel, Glenwood Springs and the broader Roaring Fork Valley.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -22,10 +22,10 @@ export default function ServiceAreasPage() {
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
-              { name: "Service areas", href: "/service-areas" },
+              { name: "Service Areas", href: "/service-areas" },
             ]}
           />
-          <h1>Service areas</h1>
+          <h1>Tree Care Service Areas in the Roaring Fork Valley</h1>
           <p className="lead">
             Treeline Forestry provides professional tree care services for residential and commercial properties
             throughout the Roaring Fork Valley. From routine pruning and tree health management to tree removal and

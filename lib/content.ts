@@ -178,7 +178,7 @@ export const founders = [
     name: "Chris DePriest",
     role: "Co-founder | Arborist",
     jobTitle: "Co-founder and Arborist",
-    image: { src: "/images/chris.jpg", width: 1000, height: 1011, alt: "Chris DePriest, co-founder of Treeline Forestry" },
+    image: { src: "/images/chris.jpg", width: 1000, height: 1011, alt: "Smiling man in a plaid shirt standing by a dark wooden door" },
     paragraphs: [chrisWithoutYears],
   },
   {
@@ -189,7 +189,7 @@ export const founders = [
       src: "/images/frank.jpg",
       width: 1000,
       height: 1333,
-      alt: "Frank Houpt, co-founder of Treeline Forestry, with his child on a ski slope",
+      alt: "Adult holding a young child, both in ski helmets and goggles, on a snowy slope with aspens",
     },
     paragraphs: [
       "Raised in this valley from a young age, I have a lifelong connection to the landscapes and forests that define our community. As a certified arborist, I am committed to providing skilled, reliable tree care that supports safety, enjoyment and the long-term health of our natural environment.",
@@ -203,10 +203,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "tree-pruning",
     name: "Tree Pruning",
-    title: "Tree Pruning in Carbondale | Treeline Forestry",
+    title: "Tree Pruning in Roaring Fork Valley | Treeline Forestry",
     description:
-      "Professional tree pruning in Carbondale and the Roaring Fork Valley for structure, clearance, and healthy growth. Call Treeline Forestry at (970) 414-0128.",
-    h1: "Tree pruning in Carbondale and the Roaring Fork Valley",
+      "Tree pruning in the Roaring Fork Valley to improve structure, encourage healthy growth, maintain clearances and reduce safety risks. Talk to Treeline Forestry.",
+    h1: "Tree Pruning in the Roaring Fork Valley",
     summary:
       "Improve tree structure, encourage healthy growth, maintain clearances, and address potential safety concerns with professional pruning tailored to your trees and property.",
     icon: "/images/icons/pruning.png",
@@ -214,7 +214,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/aspens.jpg",
       width: 1100,
       height: 1466,
-      alt: "Tall aspens with yellow and orange fall leaves",
+      alt: "Golden aspen trees against a deep blue sky",
     },
     blocks: [
       {
@@ -227,10 +227,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "tree-removal",
     name: "Tree Removal",
-    title: "Tree Removal in Carbondale | Treeline Forestry",
+    title: "Tree Removal in Roaring Fork Valley | Treeline Forestry",
     description:
-      "Climbing, rigging, and crane-assisted tree removal in Carbondale and the Roaring Fork Valley. Call Treeline Forestry at (970) 414-0128.",
-    h1: "Tree removal in Carbondale and the Roaring Fork Valley",
+      "Tree removal in the Roaring Fork Valley from Treeline Forestry. Climbing and rigging lower tree sections carefully; crane-assisted removal when needed.",
+    h1: "Tree Removal in the Roaring Fork Valley",
     summary:
       "When removal is necessary, our team uses professional climbing and rigging techniques to manage tree sections carefully. Crane-assisted removal may be used for suitable projects when needed.",
     icon: "/images/icons/removal.png",
@@ -238,7 +238,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/crane.jpg",
       width: 1400,
       height: 1134,
-      alt: "Crane lifting a leafy section of a tree during a removal",
+      alt: "Crane boom lifting a cut evergreen treetop against a cloudy sky",
     },
     blocks: [
       {
@@ -251,10 +251,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "plant-health-care",
     name: "Plant Health Care",
-    title: "Plant Health Care in Carbondale | Treeline Forestry",
+    title: "Plant Health Care | Treeline Forestry, Roaring Fork Valley",
     description:
-      "Science-based plant health care for Roaring Fork Valley trees, including disease, pest, and tree-feeding programs. Call (970) 414-0128.",
-    h1: "Plant health care in Carbondale and the Roaring Fork Valley",
+      "Treeline Forestry Plant Health Care is a holistic approach to tree health in the Roaring Fork Valley, evaluating soil, nutrition, pests, diseases and stressors.",
+    h1: "Plant Health Care in the Roaring Fork Valley",
     summary:
       "Support healthier trees through a holistic approach to plant health. We evaluate growing conditions, soil nutrition, pests, diseases, and environmental stressors to identify potential problems and develop treatment strategies.",
     icon: "/images/icons/health.png",
@@ -262,7 +262,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/aspens.jpg",
       width: 1100,
       height: 1466,
-      alt: "Aspen canopy in fall color in the Roaring Fork Valley",
+      alt: "Golden aspen trees against a deep blue sky",
     },
     blocks: [
       {
@@ -287,10 +287,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "cabling-bracing",
     name: "Cabling & Bracing",
-    title: "Cabling & Bracing in Carbondale | Treeline Forestry",
+    title: "Cabling & Bracing | Treeline Forestry, Roaring Fork Valley",
     description:
-      "Cabling and bracing to support vulnerable trees in Carbondale and the Roaring Fork Valley, with inspection and maintenance. Call (970) 414-0128.",
-    h1: "Cabling & Bracing in Carbondale and the Roaring Fork Valley",
+      "Cabling and bracing from Treeline Forestry helps stabilize vulnerable trees in the Roaring Fork Valley and reduce risk without major reduction or removal.",
+    h1: "Tree Cabling & Bracing in the Roaring Fork Valley",
     summary:
       "Some structurally vulnerable trees may benefit from additional support. Our arborists assess tree structure, explain available options, and recommend suitable cabling or bracing where appropriate.",
     icon: "/images/icons/cabling.png",
@@ -298,7 +298,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/climber.jpg",
       width: 1100,
       height: 1466,
-      alt: "Climber working in the crown of a large deciduous tree in the Roaring Fork Valley",
+      alt: "Arborist climbing a tall tree with climbing rope and harness against a blue sky",
     },
     blocks: [
       {
@@ -311,10 +311,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "tree-risk-assessment",
     name: "Tree Risk Assessment & Mitigation",
-    title: "Tree Risk Assessment | Treeline Forestry",
+    title: "Tree Risk Assessment, Carbondale CO | Treeline Forestry",
     description:
-      "Tree risk assessment and mitigation in Carbondale and the Roaring Fork Valley. Treeline explains findings and agreed next steps. Call (970) 414-0128.",
-    h1: "Tree risk assessment and mitigation",
+      "Understand potential tree hazards with a Treeline Forestry tree risk assessment. We evaluate structural concerns and site conditions and recommend next steps.",
+    h1: "Tree Risk Assessment & Mitigation",
     summary:
       "Understand potential tree hazards with a professional assessment. We evaluate structural concerns and site conditions, explain our findings, and recommend practical next steps.",
     icon: "/images/icons/risk.png",
@@ -322,7 +322,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/crew.jpg",
       width: 1400,
       height: 1050,
-      alt: "Treeline Forestry crew with a chipper and trailer on a mountain roadside",
+      alt: "Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside",
     },
     blocks: [
       {
@@ -335,10 +335,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "storm-emergency-tree-service",
     name: "Storm Damage & Emergency Response",
-    title: "Storm Tree Service in Carbondale | Treeline Forestry",
+    title: "Emergency Tree Service | Treeline Forestry, Carbondale CO",
     description:
-      "Storm-damaged, fallen, or actively failing trees in Carbondale and the Roaring Fork Valley. Call Treeline Forestry at (970) 414-0128.",
-    h1: "Storm damage and emergency tree response",
+      "Storm-damaged, fallen or actively failing tree? Treeline Forestry helps with storm damage and emergency response in the Roaring Fork Valley. Call (970) 414-0128.",
+    h1: "Storm Damage & Emergency Response",
     summary:
       "Storm-damaged, fallen, or actively failing trees can create urgent safety concerns. Contact Treeline Forestry to discuss your situation and arrange a response based on the urgency, site conditions, and crew availability.",
     icon: "/images/icons/storm.png",
@@ -346,7 +346,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/emergency.jpg",
       width: 1200,
       height: 1599,
-      alt: "Crane lifting a spruce above a house",
+      alt: "Evergreen treetop suspended by crane rigging in front of a dark wooden lodge-style house",
     },
     blocks: [
       {
@@ -359,10 +359,10 @@ export const detailServices: ServicePage[] = [
   {
     slug: "arborist-consultation",
     name: "Arborist Consultation",
-    title: "Arborist Consultation in Carbondale | Treeline Forestry",
+    title: "Arborist Consultation | Treeline Forestry, Carbondale",
     description:
-      "Arborist consultation for planting, construction, HOAs, and tree management in the Roaring Fork Valley. Call Treeline Forestry at (970) 414-0128.",
-    h1: "Arborist consultation in the Roaring Fork Valley",
+      "Arborist consultation by Treeline Forestry for tree protection, planting, construction, HOAs and tree management planning in the Roaring Fork Valley.",
+    h1: "Arborist Consultation in the Roaring Fork Valley",
     summary:
       "Get guidance for tree protection, planting, construction projects, HOA properties, and tree management planning. We help you understand your options and determine an appropriate course of action.",
     icon: "/images/icons/consult.png",
@@ -370,7 +370,7 @@ export const detailServices: ServicePage[] = [
       src: "/images/crew.jpg",
       width: 1400,
       height: 1050,
-      alt: "Treeline Forestry crew beside a chipper on a Roaring Fork Valley roadside",
+      alt: "Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside",
     },
     blocks: [
       {

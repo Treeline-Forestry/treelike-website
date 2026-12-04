@@ -3,9 +3,9 @@ import { Breadcrumbs } from "@/components/blocks";
 import { QuoteForm } from "@/components/quote-form";
 import { absoluteUrl, business } from "@/lib/site";
 
-const title = "Request Service | Treeline Forestry";
+const title = "Request Tree Service | Treeline Forestry, Carbondale";
 const description =
-  "Request tree service from Treeline Forestry in Carbondale and the Roaring Fork Valley. Phone is required. Call (970) 414-0128 for anything urgent.";
+  "Request tree service from Treeline Forestry in Carbondale, CO. Tell us about your property and tree care goals and we'll be in touch soon. Call (970) 414-0128.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +25,7 @@ export default function RequestServicePage() {
               { name: "Request Service", href: "/request-service" },
             ]}
           />
-          <h1>Request service</h1>
+          <h1>Request Service from Treeline Forestry</h1>
           <p className="lead">
             We look forward to working with you to achieve your tree care goals. Please provide us with a little info
             and we’ll be in touch soon!

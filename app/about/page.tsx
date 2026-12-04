@@ -5,9 +5,9 @@ import { founderProfiles } from "@/lib/content";
 import { personSchema } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
-const title = "About Treeline Forestry | Carbondale";
+const title = "About the Founders | Treeline Forestry, Carbondale CO";
 const description =
-  "Meet Chris DePriest and Frank Houpt, the co-founders of Treeline Forestry in Carbondale and the Roaring Fork Valley.";
+  "Meet Treeline Forestry co-founders: Chris DePriest, ISA Certified Arborist and Certified Treecare Safety Professional, and Frank Houpt, certified arborist.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -27,7 +27,7 @@ export default function AboutPage() {
               { name: "About", href: "/about" },
             ]}
           />
-          <h1>About Treeline Forestry</h1>
+          <h1>About Treeline Forestry: Meet the Founders</h1>
           <p className="lead">
             Treeline Forestry is locally owned in Carbondale / the Roaring Fork Valley by Chris DePriest and Frank
             Houpt.
@@ -65,7 +65,7 @@ export default function AboutPage() {
         <div className="cta-row">
           <Image
             src="/images/badge-chapter.png"
-            alt="Rocky Mountain Chapter, International Society of Arboriculture"
+            alt="ISA Rocky Mountain Chapter badge"
             width={280}
             height={280}
           />

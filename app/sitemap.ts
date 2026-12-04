@@ -1,13 +1,18 @@
 import type { MetadataRoute } from "next";
-import { detailServices } from "@/lib/content";
 import { absoluteUrl, publishedTowns } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/services",
+    "/tree-removal",
+    "/tree-pruning",
+    "/plant-health-care",
+    "/cabling-bracing",
+    "/tree-risk-assessment",
+    "/storm-emergency-tree-service",
+    "/arborist-consultation",
     "/fuel-mitigation-defensible-space",
-    ...detailServices.map((service) => `/${service.slug}`),
     "/service-areas",
     ...publishedTowns.map((town) => `/service-areas/${town.slug}`),
     "/about",

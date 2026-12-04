@@ -6,9 +6,9 @@ import { flags, HOURS_LABEL } from "@/lib/flags";
 import { serviceSchema } from "@/lib/schema";
 import { absoluteUrl, business } from "@/lib/site";
 
-const title = "Fuel Mitigation in Carbondale | Treeline Forestry";
+const title = "Fuel Mitigation & Defensible Space | Treeline Forestry";
 const description =
-  "ISA-certified arborists help Aspen, Carbondale, and Snowmass homeowners thin fuels, prune for clearance, and build defensible space. Call (970) 414-0128.";
+  "ISA-certified arborists help Aspen, Carbondale and Snowmass homeowners thin fuels, prune for clearance and build defensible space. Call (970) 414-0128 to start.";
 const serviceDescription =
   "Living in the Roaring Fork Valley means living with wildfire risk. Dense vegetation, steep terrain, and homes in the wildland–urban interface make fuel work around structures one of the most practical steps owners can take.";
 const aspenWildfire = "https://www.aspen.gov/1665/Wildfire-Prevention";
@@ -37,10 +37,10 @@ export default function FuelPage() {
             items={[
               { name: "Home", href: "/" },
               { name: "Services", href: "/services" },
-              { name: "Fuel mitigation", href: "/fuel-mitigation-defensible-space" },
+              { name: "Wildfire Fuel Mitigation", href: "/fuel-mitigation-defensible-space" },
             ]}
           />
-          <h1>Defensible space and wildfire fuel mitigation for Aspen, Carbondale and the Roaring Fork Valley</h1>
+          <h1>Defensible Space & Wildfire Fuel Mitigation for Aspen, Carbondale & the Roaring Fork Valley</h1>
           <p className="lead">
             Living in the Roaring Fork Valley means living with wildfire risk. Dense vegetation, steep terrain, and
             homes in the wildland–urban interface make fuel work around structures one of the most practical steps
@@ -215,8 +215,6 @@ export default function FuelPage() {
           Landscape bullets include noncombustible / ignition-resistant materials in 0–5 ft, pruning clearances in 5–30
           ft, and noncombustible / ignition-resistant fences within eight feet of a structure.
         </p>
-        <p>Frame as building/code context, not Treeline legal advice. Overview: Colorado DFPC.</p>
-
         <h2>Insurance letters, HOAs and property managers</h2>
         <p>
           Many valley owners first look into fuel mitigation after an insurance letter or renewal conversation.

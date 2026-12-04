@@ -8,9 +8,9 @@ import { serviceSchema } from "@/lib/schema";
 import { flags } from "@/lib/flags";
 import { absoluteUrl, business } from "@/lib/site";
 
-const title = "Tree Service in Carbondale | Treeline Forestry";
+const title = "Arborist Tree Services in Carbondale, CO | Treeline Forestry";
 const description =
-  "Arborist tree services in Carbondale, Colorado from locally owned Treeline Forestry. Call (970) 414-0128.";
+  "Arborist tree services in Carbondale, CO from Treeline Forestry: pruning, removal, plant health care, risk assessment and fuel mitigation. Call (970) 414-0128.";
 const serviceDescription =
   "Protect your trees, property, and landscape with professional arborist services from Treeline Forestry. Our ISA Certified Arborists provide knowledgeable tree care designed around the unique conditions of Carbondale and the Roaring Fork Valley.";
 
@@ -47,11 +47,11 @@ export default function CarbondalePage() {
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
-              { name: "Service areas", href: "/service-areas" },
+              { name: "Service Areas", href: "/service-areas" },
               { name: "Carbondale", href: "/service-areas/carbondale" },
             ]}
           />
-          <h1>Arborist tree services in Carbondale, CO</h1>
+          <h1>Arborist Tree Services in Carbondale, CO</h1>
           <p className="lead">
             Protect your trees, property, and landscape with professional arborist services from Treeline Forestry. Our
             ISA Certified Arborists provide knowledgeable tree care designed around the unique conditions of Carbondale
@@ -71,7 +71,7 @@ export default function CarbondalePage() {
         <div className="media-frame">
           <Image
             src="/images/crew.jpg"
-            alt="Treeline Forestry crew with a chipper and trailer on a mountain roadside near Carbondale"
+            alt="Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside"
             fill
             sizes="(max-width: 700px) 100vw, 70vw"
           />

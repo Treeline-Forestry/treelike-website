@@ -33,7 +33,7 @@ export function ReviewsSection() {
           </a>
         </p>
         <p>
-          <a href={googleWriteReviewUrl} target="_blank" rel="noopener">
+          <a href={googleWriteReviewUrl()} target="_blank" rel="noopener">
             Leave us a Google review
           </a>
         </p>
