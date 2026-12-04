@@ -172,7 +172,7 @@ function emailBodies(input: {
   return { text, html: `<div>${htmlRows}${links}</div>` };
 }
 
-async function sendLeadEmail(input: {
+type LeadEmailInput = {
   name: string;
   phone: string;
   email: string;
@@ -183,7 +183,195 @@ async function sendLeadEmail(input: {
   message: string;
   photoLinks: string[];
   photos: Photo[];
-}) {
+};
+
+type CustomerLogFields = {
+  name: string;
+  phone: string;
+  email: string;
+  propertyAddress: string;
+  message: string;
+};
+
+type ResendAttachment = {
+  filename: string;
+  content: string;
+  content_type: string;
+};
+
+type ResendPayload = {
+  from: string;
+  to: string[];
+  subject: string;
+  text: string;
+  html: string;
+  reply_to?: string;
+  attachments?: ResendAttachment[];
+};
+
+const DEFAULT_RESEND_FROM = "Treeline Forestry Website <chris@treelineforestry.com>";
+// Resend rejects a message larger than 40MB, measured after Base64 encoding.
+const RESEND_MAX_EMAIL_BYTES = 40_000_000;
+
+function leadSubject(input: { service: string; town: string }) {
+  return `New service request: ${input.service} in ${input.town}`;
+}
+
+function resendFromAddress() {
+  const raw = process.env.LEAD_FROM?.trim();
+  if (!raw) return DEFAULT_RESEND_FROM;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return `Treeline Forestry Website <${raw}>`;
+  return raw;
+}
+
+function redactSnippet(text: string, snippet: string, minLength: number) {
+  const trimmed = snippet.trim();
+  if (trimmed.length < minLength) return text;
+  return text.split(trimmed).join("[redacted]");
+}
+
+function redactLogText(value: string, customer: CustomerLogFields) {
+  let text = value;
+  for (const secret of [process.env.RESEND_API_KEY, process.env.SMTP_PASS]) {
+    text = redactSnippet(text, secret ?? "", 4);
+  }
+  text = text.replace(/Bearer\s+\S+/gi, "Bearer [redacted]");
+  text = text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted]");
+  text = text.replace(/\b\d{3}[-.\s)]?\d{3}[-.\s]?\d{4}\b/g, "[redacted]");
+  text = text.replace(/\bre_[A-Za-z0-9_-]+\b/g, "[redacted]");
+  const phoneDigits = customer.phone.replace(/\D/g, "");
+  text = redactSnippet(text, customer.phone, 7);
+  text = redactSnippet(text, phoneDigits, 10);
+  text = redactSnippet(text, customer.name, 12);
+  text = redactSnippet(text, customer.propertyAddress, 12);
+  text = redactSnippet(text, customer.message, 12);
+  return text.slice(0, 500);
+}
+
+function asRecord(value: unknown) {
+  if (!value || typeof value !== "object") return {};
+  return value as Record<string, unknown>;
+}
+
+function publicErrorMessage(error: unknown) {
+  if (!(error instanceof Error)) return "request failed";
+  const cause = error.cause;
+  if (cause && typeof cause === "object" && "code" in cause) {
+    const code = (cause as { code?: unknown }).code;
+    if (typeof code === "string" && /^[A-Z0-9_]+$/.test(code)) return `${error.message} (${code})`;
+  }
+  return error.message || "request failed";
+}
+
+function logEmailFailure(error: unknown, customer: CustomerLogFields) {
+  if (process.env.RESEND_API_KEY?.trim()) {
+    const record = asRecord(error);
+    const name =
+      typeof record.name === "string" ? record.name : error instanceof Error ? error.name : "Error";
+    const rawMessage =
+      typeof record.message === "string"
+        ? record.message
+        : error instanceof Error
+          ? error.message
+          : "request failed";
+    const statusCode =
+      typeof record.statusCode === "number" || record.statusCode === null ? record.statusCode : null;
+    console.error("email failed", {
+      provider: "resend",
+      name: redactLogText(name, customer),
+      message: redactLogText(rawMessage, customer),
+      statusCode,
+    });
+    return;
+  }
+
+  const record = asRecord(error);
+  const code = typeof record.code === "string" ? record.code : undefined;
+  const responseCode = typeof record.responseCode === "number" ? record.responseCode : undefined;
+  const rawResponse =
+    typeof record.response === "string"
+      ? record.response
+      : !code && responseCode === undefined && error instanceof Error
+        ? error.message
+        : undefined;
+  console.error("email failed", {
+    provider: "smtp",
+    code,
+    responseCode,
+    response: rawResponse ? redactLogText(rawResponse, customer) : undefined,
+  });
+}
+
+function resendAttachments(payload: ResendPayload, photos: Photo[]) {
+  const attachments: ResendAttachment[] = [];
+  for (let index = 0; index < photos.length; index += 1) {
+    const photo = photos[index];
+    const entry: ResendAttachment = {
+      filename: `photo-${index + 1}.jpg`,
+      content: photo.bytes.toString("base64"),
+      content_type: photo.type,
+    };
+    const size = Buffer.byteLength(JSON.stringify({ ...payload, attachments: [...attachments, entry] }));
+    if (size > RESEND_MAX_EMAIL_BYTES) {
+      console.info("attachment skipped");
+      continue;
+    }
+    attachments.push(entry);
+  }
+  return attachments;
+}
+
+async function resendHttpError(response: Response) {
+  let name = "resend_error";
+  let message = "Resend request failed";
+  let statusCode: number | null = response.status > 0 ? response.status : null;
+  try {
+    const body = asRecord(await response.json());
+    if (typeof body.name === "string" && body.name) name = body.name;
+    if (typeof body.message === "string" && body.message) message = body.message;
+    if (typeof body.statusCode === "number" || body.statusCode === null) {
+      statusCode = body.statusCode as number | null;
+    }
+  } catch {
+    // Non-JSON bodies stay out of the log. They can echo the request.
+  }
+  const error = new Error(message);
+  error.name = name;
+  return Object.assign(error, { statusCode });
+}
+
+async function sendViaResend(apiKey: string, input: LeadEmailInput) {
+  const bodies = emailBodies(input);
+  const payload: ResendPayload = {
+    from: resendFromAddress(),
+    to: notifyRecipients(),
+    subject: leadSubject(input),
+    text: bodies.text,
+    html: bodies.html,
+  };
+  if (input.email) payload.reply_to = input.email;
+  const attachments = resendAttachments(payload, input.photos);
+  if (attachments.length > 0) payload.attachments = attachments;
+
+  let response: Response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    const wrapped = new Error(publicErrorMessage(error));
+    wrapped.name = error instanceof Error ? error.name : "Error";
+    throw Object.assign(wrapped, { statusCode: null });
+  }
+  if (!response.ok) throw await resendHttpError(response);
+}
+
+async function sendViaSmtp(input: LeadEmailInput) {
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS;
   if (!user || !pass) {
@@ -203,7 +391,7 @@ async function sendLeadEmail(input: {
     from,
     to: notifyRecipients(),
     replyTo: input.email || undefined,
-    subject: `New service request: ${input.service} in ${input.town}`,
+    subject: leadSubject(input),
     text: bodies.text,
     html: bodies.html,
     attachments: input.photos.map((photo, index) => ({
@@ -212,8 +400,19 @@ async function sendLeadEmail(input: {
       contentType: photo.type,
     })),
   });
-  console.info("email sent");
   return true;
+}
+
+async function sendLeadEmail(input: LeadEmailInput) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (apiKey) {
+    await sendViaResend(apiKey, input);
+    console.info("email sent");
+    return true;
+  }
+  const sent = await sendViaSmtp(input);
+  if (sent) console.info("email sent");
+  return sent;
 }
 
 export async function acceptLead(formData: FormData): Promise<LeadResult> {
@@ -296,8 +495,14 @@ export async function acceptLead(formData: FormData): Promise<LeadResult> {
       photoLinks,
       photos,
     });
-  } catch {
-    console.info("email failed");
+  } catch (error) {
+    logEmailFailure(error, {
+      name: `${firstName} ${lastName}`.trim(),
+      phone,
+      email,
+      propertyAddress,
+      message: description,
+    });
   }
 
   const webhook = process.env.SALES_SYSTEM_WEBHOOK_URL?.trim();

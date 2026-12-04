@@ -58,11 +58,12 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only. Inserts leads. Never expose as `NEXT_PUBLIC_` |
 | `SUPABASE_QUOTE_BUCKET` | Private bucket. Default `quote-photos` |
 | `LEAD_NOTIFY_TO` | Comma-separated inboxes. Blank uses paul@, chris@, and frank@ |
-| `SMTP_HOST` | SMTP host. Blank uses smtp.gmail.com |
-| `SMTP_PORT` | SMTP port. Blank uses 465 (secure) |
-| `SMTP_USER` | Mailbox username. Required to send |
-| `SMTP_PASS` | App password. Set in Vercel only |
-| `LEAD_FROM` | From address. Blank uses `SMTP_USER` |
+| `RESEND_API_KEY` | When set, lead email is sent through the Resend HTTP API. Set in Vercel only |
+| `LEAD_FROM` | From address. On Resend, a bare address is wrapped as `Treeline Forestry Website <addr>`. Blank uses `Treeline Forestry Website <chris@treelineforestry.com>` for Resend and `SMTP_USER` for SMTP |
+| `SMTP_HOST` | SMTP fallback host, used only when `RESEND_API_KEY` is unset. Blank uses smtp.gmail.com |
+| `SMTP_PORT` | SMTP fallback port. Blank uses 465 (secure) |
+| `SMTP_USER` | SMTP fallback username |
+| `SMTP_PASS` | SMTP fallback app password. Set in Vercel only |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The widget is skipped until both exist |
 | `NEXT_PUBLIC_GBP_REVIEW_URL` | Optional override for the footer leave-a-review link. Blank uses `https://g.page/r/CZDIgW8hoJIWEAI/review` |
 | `NEXT_PUBLIC_GBP_URL` | Google Business Profile URL for footer and Organization `sameAs` |
@@ -72,7 +73,7 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `SALES_SYSTEM_WEBHOOK_URL` / `SALES_SYSTEM_LEAD_TO` | Existing sales system, once it is named |
 | `NEXT_PUBLIC_GA4_ID` | Only if the owners choose GA4 |
 
-Supabase is optional. A request is emailed over SMTP when `SMTP_USER` and `SMTP_PASS` are set, even if Supabase is not. If neither email nor Supabase succeeds, the form asks the visitor to call (970) 414-0128. Logs record only a status such as `email sent` or `smtp not configured`.
+Supabase is optional. A request is emailed through Resend when `RESEND_API_KEY` is set, even if Supabase is not. When that key is unset, mail falls back to SMTP if `SMTP_USER` and `SMTP_PASS` are set. If neither email nor Supabase succeeds, the form asks the visitor to call (970) 414-0128. A failed send logs the provider error (`name`, `message`, and `statusCode` for Resend; `code`, `responseCode`, and `response` for SMTP) and leaves out the API key, the SMTP password, and the customer's details.
 
 ## Supabase
 
