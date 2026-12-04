@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/blocks";
+import { QuoteForm } from "@/components/quote-form";
 import { absoluteUrl, business, requestCta, towns } from "@/lib/site";
 
 const title = "Contact Treeline Forestry | Carbondale";
@@ -57,6 +58,7 @@ export default function ContactPage() {
             <a href={business.facebook}>Treeline Forestry on Facebook</a>
           </p>
         </div>
+        <QuoteForm turnstileSiteKey={process.env.TURNSTILE_SITE_KEY || ""} />
       </div>
     </article>
   );

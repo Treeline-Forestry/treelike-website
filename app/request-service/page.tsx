@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function RequestServicePage() {
-  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
   return (
     <article>
       <header className="page-hero">
@@ -35,12 +34,6 @@ export default function RequestServicePage() {
             For a storm-damaged, fallen, or actively failing tree, call{" "}
             <a href={business.phoneTel}>{business.phoneDisplay}</a>.
           </p>
-          {configured ? null : (
-            <p className="note">
-              [NEEDS OWNER INPUT] Supabase is not connected in this environment. You can still submit the form. The
-              preview will not store or email the request.
-            </p>
-          )}
         </div>
       </header>
       {/* Business street address omitted per owner decision, Dec 4, 2026. The property field is the job site. */}

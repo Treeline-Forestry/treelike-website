@@ -1,4 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import nodemailer from "nodemailer";
 import { detailServices, fuelCard } from "@/lib/content";
 import { business, towns } from "@/lib/site";
 
@@ -6,12 +7,46 @@ const townNames = new Set([...towns.map((town) => town.name), "Other"]);
 const serviceNames = new Set([...detailServices.map((service) => service.name), fuelCard.name, "Not sure"]);
 const urgencies = new Set(["routine", "soon", "urgent_storm"]);
 
-export type LeadStatus = "preview" | "saved" | "saved-notified";
+const DEFAULT_NOTIFY = [
+  "paul@treelineforestry.com",
+  "chris@treelineforestry.com",
+  "frank@treelineforestry.com",
+];
+
+const CALL_MESSAGE = `Sorry, we couldn't send your request online. Please call ${business.phoneDisplay}.`;
+
+export type LeadStatus = "sent" | "saved";
 export type LeadResult = { ok: true; status: LeadStatus } | { ok: false; error: string };
+
+type Photo = { bytes: Buffer; type: string };
 
 function text(value: FormDataEntryValue | null, max: number) {
   if (typeof value !== "string") return "";
   return value.replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function messageText(value: FormDataEntryValue | null, max: number) {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, max);
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function notifyRecipients() {
+  const raw = process.env.LEAD_NOTIFY_TO?.trim();
+  const source = raw ? raw : DEFAULT_NOTIFY.join(",");
+  const list = source
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item));
+  return list.length > 0 ? list : DEFAULT_NOTIFY;
 }
 
 async function turnstileOk(formData: FormData) {
@@ -28,10 +63,163 @@ async function turnstileOk(formData: FormData) {
   return data.success === true;
 }
 
+async function readPhotos(formData: FormData): Promise<Photo[]> {
+  const files = formData
+    .getAll("photos")
+    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
+    .slice(0, 5);
+  const photos: Photo[] = [];
+  for (const file of files) {
+    if (!file.type.startsWith("image/") || file.size > 2_500_000) continue;
+    photos.push({ bytes: Buffer.from(await file.arrayBuffer()), type: file.type || "image/jpeg" });
+  }
+  return photos;
+}
+
+async function storeLead(
+  supabase: SupabaseClient,
+  lead: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    email: string;
+    propertyAddress: string;
+    town: string;
+    service: string;
+    urgency: string;
+    description: string;
+    newsletter: boolean;
+    photos: Photo[];
+  },
+) {
+  const bucket = process.env.SUPABASE_QUOTE_BUCKET || "quote-photos";
+  const photoPaths: string[] = [];
+  const photoLinks: string[] = [];
+
+  for (const photo of lead.photos) {
+    const path = `${lead.id}/${crypto.randomUUID()}.jpg`;
+    const uploaded = await supabase.storage.from(bucket).upload(path, photo.bytes, {
+      contentType: photo.type,
+      upsert: false,
+    });
+    if (uploaded.error) {
+      console.info("photo upload failed");
+      continue;
+    }
+    photoPaths.push(path);
+    const signed = await supabase.storage.from(bucket).createSignedUrl(path, 60 * 60 * 24 * 7);
+    if (signed.data?.signedUrl?.startsWith("https://")) photoLinks.push(signed.data.signedUrl);
+  }
+
+  const inserted = await supabase.from("leads").insert({
+    id: lead.id,
+    first_name: lead.firstName,
+    last_name: lead.lastName || null,
+    phone: lead.phone,
+    email: lead.email || null,
+    property_address: lead.propertyAddress,
+    town: lead.town,
+    service: lead.service,
+    urgency: lead.urgency,
+    description: lead.description || null,
+    photo_paths: photoPaths,
+    newsletter_opt_in: lead.newsletter,
+  });
+  if (inserted.error) throw new Error("insert failed");
+  return photoLinks;
+}
+
+function emailBodies(input: {
+  name: string;
+  phone: string;
+  email: string;
+  propertyAddress: string;
+  town: string;
+  service: string;
+  urgency: string;
+  message: string;
+  photoLinks: string[];
+}) {
+  const rows: [string, string][] = [
+    ["Name", input.name],
+    ["Phone", input.phone],
+    ["Email", input.email || "(none)"],
+    ["Property address", input.propertyAddress],
+    ["Town", input.town],
+    ["Service", input.service],
+    ["Urgency", input.urgency],
+    ["Message", input.message || "(none)"],
+  ];
+  const text = [
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    input.photoLinks.length ? `Photos:\n${input.photoLinks.join("\n")}` : "Photos: (none)",
+  ].join("\n");
+  const htmlRows = rows
+    .map(
+      ([label, value]) =>
+        `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value).replace(/\n/g, "<br>")}</p>`,
+    )
+    .join("");
+  const links = input.photoLinks.length
+    ? `<p><strong>Photos:</strong></p><ul>${input.photoLinks
+        .map(
+          (url, index) =>
+            `<li><a href="${escapeHtml(url)}">Photo ${index + 1}</a></li>`,
+        )
+        .join("")}</ul>`
+    : "<p><strong>Photos:</strong> (none)</p>";
+  return { text, html: `<div>${htmlRows}${links}</div>` };
+}
+
+async function sendLeadEmail(input: {
+  name: string;
+  phone: string;
+  email: string;
+  propertyAddress: string;
+  town: string;
+  service: string;
+  urgency: string;
+  message: string;
+  photoLinks: string[];
+  photos: Photo[];
+}) {
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) {
+    console.info("smtp not configured");
+    return false;
+  }
+  const port = Number(process.env.SMTP_PORT) || 465;
+  const from = process.env.LEAD_FROM?.trim() || user;
+  const bodies = emailBodies(input);
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST?.trim() || "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+  await transporter.sendMail({
+    from,
+    to: notifyRecipients(),
+    replyTo: input.email || undefined,
+    subject: `New service request: ${input.service} in ${input.town}`,
+    text: bodies.text,
+    html: bodies.html,
+    attachments: input.photos.map((photo, index) => ({
+      filename: `photo-${index + 1}.jpg`,
+      content: photo.bytes,
+      contentType: photo.type,
+    })),
+  });
+  console.info("email sent");
+  return true;
+}
+
 export async function acceptLead(formData: FormData): Promise<LeadResult> {
   if (text(formData.get("hp_field"), 200)) {
-    console.info("lead: honeypot");
-    return { ok: true, status: "preview" };
+    console.info("honeypot");
+    return { ok: true, status: "sent" };
   }
 
   if (!(await turnstileOk(formData))) {
@@ -46,7 +234,7 @@ export async function acceptLead(formData: FormData): Promise<LeadResult> {
   const town = text(formData.get("town"), 80);
   const service = text(formData.get("service"), 120);
   const urgency = text(formData.get("urgency"), 40);
-  const description = text(formData.get("description"), 4000);
+  const description = messageText(formData.get("description"), 4000);
   const newsletter = formData.get("newsletter") === "yes";
 
   if (!firstName) return { ok: false, error: "First name is required." };
@@ -59,141 +247,86 @@ export async function acceptLead(formData: FormData): Promise<LeadResult> {
   if (!serviceNames.has(service)) return { ok: false, error: "Choose a service." };
   if (!urgencies.has(urgency)) return { ok: false, error: "Choose how soon you need help." };
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    console.info("lead: preview-not-stored");
-    return { ok: true, status: "preview" };
-  }
-
-  const supabase = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const photos = await readPhotos(formData);
   const leadId = crypto.randomUUID();
-  const bucket = process.env.SUPABASE_QUOTE_BUCKET || "quote-photos";
-  const files = formData
-    .getAll("photos")
-    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
-    .slice(0, 5);
-  const photoPaths: string[] = [];
+  let saved = false;
+  let photoLinks: string[] = [];
 
-  for (const file of files) {
-    if (!file.type.startsWith("image/") || file.size > 2_500_000) continue;
-    const path = `${leadId}/${crypto.randomUUID()}.jpg`;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const uploaded = await supabase.storage.from(bucket).upload(path, bytes, {
-      contentType: file.type || "image/jpeg",
-      upsert: false,
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    console.info("supabase skipped");
+  } else {
+    try {
+      const supabase = createClient(supabaseUrl, supabaseKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      photoLinks = await storeLead(supabase, {
+        id: leadId,
+        firstName,
+        lastName,
+        phone,
+        email,
+        propertyAddress,
+        town,
+        service,
+        urgency,
+        description,
+        newsletter,
+        photos,
+      });
+      saved = true;
+      console.info("supabase saved");
+    } catch {
+      console.info("supabase failed");
+    }
+  }
+
+  let emailed = false;
+  try {
+    emailed = await sendLeadEmail({
+      name: `${firstName} ${lastName}`.trim(),
+      phone,
+      email,
+      propertyAddress,
+      town,
+      service,
+      urgency,
+      message: description,
+      photoLinks,
+      photos,
     });
-    if (uploaded.error) console.info("lead: photo-upload-failed");
-    else photoPaths.push(path);
+  } catch {
+    console.info("email failed");
   }
 
-  const inserted = await supabase.from("leads").insert({
-    id: leadId,
-    first_name: firstName,
-    last_name: lastName || null,
-    phone,
-    email: email || null,
-    property_address: propertyAddress,
-    town,
-    service,
-    urgency,
-    description: description || null,
-    photo_paths: photoPaths,
-    newsletter_opt_in: newsletter,
-  });
-
-  if (inserted.error) {
-    console.info("lead: save-failed");
-    return { ok: false, error: `We could not save that request. Please call ${business.phoneDisplay}.` };
-  }
-
-  const notified = await notifyOwner({
-    leadId,
-    firstName,
-    lastName,
-    phone,
-    email,
-    propertyAddress,
-    town,
-    service,
-    urgency,
-    description,
-    newsletter,
-    photoCount: photoPaths.length,
-  });
-
-  console.info(notified ? "lead: saved-notified" : "lead: saved");
-  return { ok: true, status: notified ? "saved-notified" : "saved" };
-}
-
-async function notifyOwner(lead: {
-  leadId: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  propertyAddress: string;
-  town: string;
-  service: string;
-  urgency: string;
-  description: string;
-  newsletter: boolean;
-  photoCount: number;
-}) {
-  let emailOk = false;
-  const apiKey = process.env.EMAIL_PROVIDER_API_KEY;
-  const to = process.env.LEAD_NOTIFY_TO;
-  const from = process.env.EMAIL_FROM;
-  if (apiKey && to && from) {
-    const recipients = [to];
-    const extra = process.env.SALES_SYSTEM_LEAD_TO;
-    if (extra && extra.includes("@")) recipients.push(extra);
-    const urgent = lead.urgency === "urgent_storm";
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: recipients,
-        subject: `${urgent ? "URGENT " : ""}New quote request (${lead.leadId.slice(0, 8)})`,
-        text: [
-          "A quote request was saved in Supabase. Photos are not attached.",
-          `Lead id: ${lead.leadId}`,
-          `Name: ${lead.firstName} ${lead.lastName}`.trim(),
-          `Phone: ${lead.phone}`,
-          `Email: ${lead.email || "(none)"}`,
-          `Property: ${lead.propertyAddress}`,
-          `Town: ${lead.town}`,
-          `Service: ${lead.service}`,
-          `Urgency: ${lead.urgency}`,
-          `Newsletter: ${lead.newsletter ? "yes" : "no"}`,
-          `Private photo count: ${lead.photoCount}`,
-          lead.description ? `Description: ${lead.description}` : "Description: (none)",
-        ].join("\n"),
-      }),
-    });
-    emailOk = response.ok;
-    if (!response.ok) console.info("lead: email-failed");
-  }
-
-  const webhook = process.env.SALES_SYSTEM_WEBHOOK_URL;
-  if (webhook) {
+  const webhook = process.env.SALES_SYSTEM_WEBHOOK_URL?.trim();
+  if (webhook && (emailed || saved)) {
     try {
       const response = await fetch(webhook, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(lead),
+        body: JSON.stringify({
+          id: leadId,
+          firstName,
+          lastName,
+          phone,
+          email,
+          propertyAddress,
+          town,
+          service,
+          urgency,
+          description,
+          newsletter,
+          photoCount: photos.length,
+        }),
       });
-      if (!response.ok) console.info("lead: sales-webhook-failed");
+      if (!response.ok) console.info("sales webhook failed");
     } catch {
-      console.info("lead: sales-webhook-failed");
+      console.info("sales webhook failed");
     }
   }
 
-  return emailOk;
+  if (emailed || saved) return { ok: true, status: emailed ? "sent" : "saved" };
+  return { ok: false, error: CALL_MESSAGE };
 }

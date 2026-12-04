@@ -43,9 +43,12 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only. Inserts leads. Never expose as `NEXT_PUBLIC_` |
 | `SUPABASE_QUOTE_BUCKET` | Private bucket. Default `quote-photos` |
-| `LEAD_NOTIFY_TO` | Inbox for new requests |
-| `EMAIL_PROVIDER_API_KEY` | Resend API key, once a provider is chosen |
-| `EMAIL_FROM` | Verified from-address for that provider |
+| `LEAD_NOTIFY_TO` | Comma-separated inboxes. Blank uses paul@, chris@, and frank@ |
+| `SMTP_HOST` | SMTP host. Blank uses smtp.gmail.com |
+| `SMTP_PORT` | SMTP port. Blank uses 465 (secure) |
+| `SMTP_USER` | Mailbox username. Required to send |
+| `SMTP_PASS` | App password. Set in Vercel only |
+| `LEAD_FROM` | From address. Blank uses `SMTP_USER` |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The widget is skipped until both exist |
 | `NEXT_PUBLIC_GBP_REVIEW_URL` | Google review link. The review button appears only when set |
 | `NEXT_PUBLIC_GBP_URL` | Google Business Profile URL for footer and Organization `sameAs` |
@@ -53,7 +56,7 @@ Names are in `.env.example`. Set values in Vercel for Preview and Production. Do
 | `SALES_SYSTEM_WEBHOOK_URL` / `SALES_SYSTEM_LEAD_TO` | Existing sales system, once it is named |
 | `NEXT_PUBLIC_GA4_ID` | Only if the owners choose GA4 |
 
-If Supabase is not configured, the quote form still submits and the thank-you page says the request was **not** stored or emailed. Nothing about the customer is written to the log. Phone calls stay the reliable path: (970) 414-0128.
+Supabase is optional. A request is emailed over SMTP when `SMTP_USER` and `SMTP_PASS` are set, even if Supabase is not. If neither email nor Supabase succeeds, the form asks the visitor to call (970) 414-0128. Logs record only a status such as `email sent` or `smtp not configured`.
 
 ## Supabase
 
