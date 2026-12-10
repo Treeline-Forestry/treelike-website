@@ -172,18 +172,15 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div className="gallery">
+          <div className="gallery jobs">
             <figure>
-              <Image src="/images/crane.jpg" alt="Crane boom lifting a cut evergreen treetop against a cloudy sky" fill sizes="(max-width: 700px) 100vw, 40vw" />
+              <Image src="/images/crane.jpg" alt="Crane boom lifting a cut evergreen treetop against a cloudy sky" fill sizes="(max-width: 699px) 100vw, 50vw" />
             </figure>
             <figure>
-              <Image src="/images/fallen.jpg" alt="Large tree leaning over the roof of a house, with cut branches on the ground and a bucket truck lift in the tree" fill sizes="(max-width: 700px) 100vw, 40vw" />
+              <Image src="/images/crew.jpg" alt="Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside" fill sizes="(max-width: 699px) 100vw, 25vw" />
             </figure>
             <figure>
-              <Image src="/images/crew.jpg" alt="Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside" fill sizes="(max-width: 700px) 100vw, 40vw" />
-            </figure>
-            <figure>
-              <Image src="/images/climber.jpg" alt="Arborist climbing a tall tree with climbing rope and harness against a blue sky" fill sizes="(max-width: 700px) 100vw, 40vw" />
+              <Image src="/images/climber.jpg" alt="Arborist climbing a tall tree with climbing rope and harness against a blue sky" fill sizes="(max-width: 699px) 100vw, 25vw" />
             </figure>
           </div>
         </div>
