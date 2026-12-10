@@ -189,6 +189,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section" aria-label="Treeline Forestry climbers">
+        <div className="wrap gallery portraits">
+          <figure>
+            <Image
+              src="/images/big-cottonwood-climbing.jpg"
+              alt="Treeline Forestry arborist climbing a large cottonwood"
+              fill
+              sizes="(max-width: 699px) 100vw, 50vw"
+            />
+          </figure>
+          <figure>
+            <Image
+              src="/images/frank-climbing.jpg"
+              alt="Frank Houpt, Treeline Forestry co-owner, climbing a tree"
+              fill
+              sizes="(max-width: 699px) 100vw, 50vw"
+            />
+          </figure>
+        </div>
+      </section>
+
       <ReviewsSection />
 
       <FaqList faqs={homeFaqs()} />

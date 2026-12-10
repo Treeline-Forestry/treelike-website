@@ -181,6 +181,7 @@ button.btn:disabled { opacity: 0.65; }
 
 .gallery { display: grid; gap: 0.7rem; }
 .gallery figure { margin: 0; position: relative; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; background: var(--forest); }
+.gallery.portraits figure { aspect-ratio: 3/4; }
 .gallery img { object-fit: cover; }
 
 .reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
