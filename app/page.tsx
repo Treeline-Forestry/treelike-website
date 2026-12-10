@@ -49,7 +49,7 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
+        <div className="wrap split photo-row">
           <div className="section-head">
             <p className="eyebrow">Local experts. Rooted in the valley.</p>
             <h2>Our tree care services</h2>
@@ -62,6 +62,16 @@ export default function HomePage() {
             </p>
             <p>Comprehensive tree care and plant health services for homes, HOAs and mountain properties.</p>
           </div>
+          <figure className="rail-photo">
+            <Image
+              src="/images/crane.jpg"
+              alt="Crane boom lifting a cut evergreen treetop against a cloudy sky"
+              fill
+              sizes="(max-width: 699px) 100vw, 45vw"
+            />
+          </figure>
+        </div>
+        <div className="wrap">
           <div className="cards">
             {serviceCards.map((service) => (
               <article className="card" key={service.slug}>
@@ -101,30 +111,40 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Professional tree care throughout the Roaring Fork Valley</h2>
+        <div className="wrap split photo-row">
+          <div>
+            <div className="section-head">
+              <h2>Professional tree care throughout the Roaring Fork Valley</h2>
+              <p>
+                Treeline Forestry provides professional tree care services for residential and commercial properties
+                throughout the Roaring Fork Valley. From routine pruning and tree health management to tree removal and
+                wildfire fuel mitigation, our team helps property owners care for their trees and maintain safer,
+                healthier outdoor spaces across the mountain communities we serve.
+              </p>
+            </div>
+            <div className="towns">
+              {towns.map((town) =>
+                town.published ? (
+                  <Link key={town.slug} href={`/service-areas/${town.slug}`}>
+                    {town.name}
+                  </Link>
+                ) : (
+                  <span key={town.slug}>{town.name}</span>
+                ),
+              )}
+            </div>
             <p>
-              Treeline Forestry provides professional tree care services for residential and commercial properties
-              throughout the Roaring Fork Valley. From routine pruning and tree health management to tree removal and
-              wildfire fuel mitigation, our team helps property owners care for their trees and maintain safer,
-              healthier outdoor spaces across the mountain communities we serve.
+              <Link href="/service-areas">See the service-area hub</Link>
             </p>
           </div>
-          <div className="towns">
-            {towns.map((town) =>
-              town.published ? (
-                <Link key={town.slug} href={`/service-areas/${town.slug}`}>
-                  {town.name}
-                </Link>
-              ) : (
-                <span key={town.slug}>{town.name}</span>
-              ),
-            )}
-          </div>
-          <p>
-            <Link href="/service-areas">See the service-area hub</Link>
-          </p>
+          <figure className="rail-photo">
+            <Image
+              src="/images/climber.jpg"
+              alt="Arborist climbing a tall tree with climbing rope and harness against a blue sky"
+              fill
+              sizes="(max-width: 699px) 100vw, 45vw"
+            />
+          </figure>
         </div>
       </section>
 
@@ -149,7 +169,7 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap split">
+        <div className="wrap split photo-row">
           <div>
             <h2>Tree care experts backed by local knowledge</h2>
             <p>
@@ -164,6 +184,18 @@ export default function HomePage() {
               tree preservation, maintenance, and management. We prioritize clear communication and professional
               service so you can feel confident about your tree care decisions.
             </p>
+          </div>
+          <figure className="rail-photo portrait">
+            <Image
+              src="/images/big-cottonwood-climbing.jpg"
+              alt="Treeline Forestry arborist climbing a large cottonwood"
+              fill
+              sizes="(max-width: 699px) 100vw, 45vw"
+            />
+          </figure>
+        </div>
+        <div className="wrap split photo-row">
+          <div>
             <h2>Signs your trees may need professional care</h2>
             {treeSigns.map((sign) => (
               <div key={sign.title}>
@@ -172,36 +204,12 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div className="gallery jobs">
-            <figure>
-              <Image src="/images/crane.jpg" alt="Crane boom lifting a cut evergreen treetop against a cloudy sky" fill sizes="(max-width: 699px) 100vw, 50vw" />
-            </figure>
-            <figure>
-              <Image src="/images/crew.jpg" alt="Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside" fill sizes="(max-width: 699px) 100vw, 25vw" />
-            </figure>
-            <figure>
-              <Image src="/images/climber.jpg" alt="Arborist climbing a tall tree with climbing rope and harness against a blue sky" fill sizes="(max-width: 699px) 100vw, 25vw" />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-label="Treeline Forestry climbers">
-        <div className="wrap gallery portraits">
-          <figure>
-            <Image
-              src="/images/big-cottonwood-climbing.jpg"
-              alt="Treeline Forestry arborist climbing a large cottonwood"
-              fill
-              sizes="(max-width: 699px) 100vw, 50vw"
-            />
-          </figure>
-          <figure>
+          <figure className="rail-photo portrait">
             <Image
               src="/images/frank-climbing.jpg"
               alt="Frank Houpt, Treeline Forestry co-owner, climbing a tree"
               fill
-              sizes="(max-width: 699px) 100vw, 50vw"
+              sizes="(max-width: 699px) 100vw, 45vw"
             />
           </figure>
         </div>
@@ -212,20 +220,30 @@ export default function HomePage() {
       <FaqList faqs={homeFaqs()} />
 
       <section className="band">
-        <div className="wrap section">
-          <h2>Call Treeline Forestry</h2>
-          <p>
-            Contact Treeline Forestry at {business.phoneDisplay} to schedule professional tree care and discuss your
-            property’s needs.
-          </p>
-          <div className="cta-row">
-            <a className="btn" href={business.phoneTel}>
-              Call {business.phoneDisplay}
-            </a>
-            <Link className="btn-ghost" href="/request-service">
-              {cta}
-            </Link>
+        <div className="wrap split section photo-row">
+          <div>
+            <h2>Call Treeline Forestry</h2>
+            <p>
+              Contact Treeline Forestry at {business.phoneDisplay} to schedule professional tree care and discuss your
+              property’s needs.
+            </p>
+            <div className="cta-row">
+              <a className="btn" href={business.phoneTel}>
+                Call {business.phoneDisplay}
+              </a>
+              <Link className="btn-ghost" href="/request-service">
+                {cta}
+              </Link>
+            </div>
           </div>
+          <figure className="rail-photo rail-crew">
+            <Image
+              src="/images/crew.jpg"
+              alt="Tree crew with a chipper, stump grinder and trailer beside juniper trees on a mountain roadside"
+              fill
+              sizes="(max-width: 699px) 100vw, 50vw"
+            />
+          </figure>
         </div>
       </section>
     </>
