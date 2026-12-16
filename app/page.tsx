@@ -57,10 +57,8 @@ export default function HomePage() {
               Treeline Forestry is a local tree care company serving Aspen, Carbondale, Snowmass, Basalt / El Jebel,
               Glenwood Springs, New Castle, and the broader Roaring Fork Valley. Founders Chris DePriest (ISA Certified
               Arborist and Certified Treecare Safety Professional), and Frank Houpt (ISA Certified Arborist, raised in the
-              valley) help homeowners, HOAs and property managers thin fuels, prune for clearance and clear dead
-              material, starting closest to the home.
+              valley). Provides comprehensive tree care and plant healthcare services for homes, HOAs, and mountain properties.
             </p>
-            <p>Comprehensive tree care and plant health services for homes, HOAs and mountain properties.</p>
           </div>
           <figure className="rail-photo">
             <Image
