@@ -135,13 +135,10 @@ export function Footer() {
                 </li>
               ))}
           </ul>
-          <h2>Plant Health Care</h2>
           <ul>
             <li>
               <Link href="/plant-health-care">Plant Health Care</Link>
             </li>
-            <li>Deep Root Watering</li>
-            <li>Specialized Fertilization</li>
           </ul>
         </div>
         <div>
