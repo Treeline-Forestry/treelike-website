@@ -26,9 +26,9 @@ All of these live in `lib/flags.ts`. Chris DePriest approved free estimates, hou
 
 | Flag | Env var | What it shows when true |
 | --- | --- | --- |
-| `trust.freeEstimates` | `TRUST_FREE_ESTIMATES` | Header and other request buttons say “Free estimate”. Trust bar shows a “Free estimate” badge that links to `/request-service`. |
+| `trust.freeEstimates` | `TRUST_FREE_ESTIMATES` | Header and other request buttons say “Free estimate”. Links still go to `/request-service`. The trust bar does not show this. |
 | `trust.responseTimes` | `TRUST_RESPONSE_TIMES` | Carbondale page only: “Get an itemized quote within 24 hours” and “a certified arborist will follow up within one business day.” |
-| `trust.insured` | `TRUST_INSURED` | Trust bar: plain text “Fully insured”. |
+| `trust.insured` | `TRUST_INSURED` | Trust bar: plain text “Licensed and insured” and “Certificate of insurance available on request”. |
 | `trust.isaCert` | `TRUST_ISA_CERT` (`TRUST_CERT` is the same switch) | Trust bar slot for ISA certification numbers (`TRUST_ISA_CERT_NUMBERS`) and/or an https verify link (`TRUST_ISA_VERIFY_URL`). If the flag is on and both values are empty, the slot stays hidden. |
 | `claims.licensedProvider` | `CLAIM_LICENSED_PROVIDER` | Fuel page permit step and permit FAQ: “a licensed tree care provider”. |
 | `claims.hours` | `CLAIM_HOURS` | “Monday–Friday, 7 AM–5 PM” in the footer, on Contact, and on the fuel page, plus `openingHoursSpecification` (Mo–Fr 07:00–17:00). The old 8am–5pm wording is not used. |

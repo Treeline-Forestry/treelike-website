@@ -64,29 +64,24 @@ export function Header() {
 }
 
 export function TrustBar() {
-  const items: { key: string; text: string; href?: string; plain?: boolean; badge?: boolean }[] = [];
+  const items: { key: string; text: string; href?: string; plain?: boolean }[] = [];
   if (flags.trust.insured) {
-    items.push({ key: "insured", text: "Fully insured", plain: true });
+    items.push({ key: "insured", text: "Licensed and insured", plain: true });
+    items.push({
+      key: "certificate",
+      text: "Certificate of insurance available on request",
+      plain: true,
+    });
   }
   if (flags.trust.isaCert) {
     const isa = isaCertDetails();
     if (isa.numbers) items.push({ key: "isa-numbers", text: isa.numbers });
     if (isa.verifyUrl) items.push({ key: "isa-verify", text: "ISA verify", href: isa.verifyUrl });
   }
-  if (flags.trust.freeEstimates) {
-    items.push({ key: "free-estimates", text: "Free estimate", href: "/request-service", badge: true });
-  }
   if (items.length === 0) return null;
   return (
     <p className="trust">
       {items.map((item) => {
-        if (item.badge && item.href) {
-          return (
-            <Link key={item.key} className="trust-badge" href={item.href}>
-              {item.text}
-            </Link>
-          );
-        }
         if (item.href) {
           return (
             <a key={item.key} href={item.href}>

@@ -6,13 +6,14 @@
  * insured, and the experience line.
  *
  * trust.freeEstimates     TRUST_FREE_ESTIMATES
- *   Header (and other request buttons) say "Free estimate", and the trust bar
- *   shows the free-estimate item. The link is always /request-service.
+ *   Header (and other request buttons) say "Free estimate". The link is always
+ *   /request-service. The trust bar does not show a free-estimate item.
  * trust.responseTimes     TRUST_RESPONSE_TIMES
  *   Carbondale only: "Get an itemized quote within 24 hours" and
  *   "a certified arborist will follow up within one business day."
  * trust.insured           TRUST_INSURED
- *   Trust bar: plain text "Fully insured".
+ *   Trust bar: plain text "Licensed and insured" and
+ *   "Certificate of insurance available on request".
  * trust.isaCert           TRUST_ISA_CERT (TRUST_CERT is the same switch)
  *   Trust bar slot for ISA certification numbers and/or a verify link.
  *   Numbers: TRUST_ISA_CERT_NUMBERS. Link: TRUST_ISA_VERIFY_URL (https only).

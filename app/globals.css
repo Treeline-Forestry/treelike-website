@@ -138,21 +138,14 @@ button.btn:disabled { opacity: 0.65; }
 .eyebrow { color: var(--tan-dark); text-transform: uppercase; margin: 0 0 0.4rem; font-size: 0.95rem; }
 .lead { font-size: 1.15rem; max-width: 42rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
-.trust { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
-.trust span,
-.trust a.trust-badge {
+.trust { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; margin-top: 1rem; }
+.trust span {
   background: var(--forest);
   color: var(--cream);
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
   text-transform: uppercase;
   font-size: 0.85rem;
-  text-decoration: none;
-}
-.trust a.trust-badge:hover,
-.trust a.trust-badge:focus-visible {
-  background: var(--tan);
-  color: var(--deep);
 }
 .trust .trust-plain {
   background: none;
@@ -163,6 +156,11 @@ button.btn:disabled { opacity: 0.65; }
   font-size: inherit;
   font-weight: inherit;
   letter-spacing: normal;
+  max-width: 100%;
+}
+.trust .trust-plain:has(+ .trust-plain)::after {
+  content: "·";
+  margin-left: 0.5rem;
 }
 
 .section { padding: 2.5rem 0; }
@@ -306,6 +304,7 @@ th { font-family: var(--font-display), sans-serif; text-transform: uppercase; fo
 @media (max-width: 699px) {
   .header-actions .btn { display: none; }
   .logo img { height: 36px; }
+  .trust .trust-plain:has(+ .trust-plain)::after { content: none; }
 }
 @media (min-width: 700px) {
   .mobile-nav { display: none; }
