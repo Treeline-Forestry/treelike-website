@@ -46,12 +46,6 @@ export function ServiceView({ service }: { service: ServicePage }) {
             {flags.claims.emergency && service.slug === "storm-emergency-tree-service" ? (
               <p>Treeline Forestry offers after-hours emergency response for storm damage.</p>
             ) : null}
-            {service.slug === "plant-health-care" ? (
-              <ul>
-                <li>Deep Root Watering</li>
-                <li>Specialized Fertilization</li>
-              </ul>
-            ) : null}
             {service.blocks.map((block) => (
               <section key={block.heading || block.paragraphs[0].slice(0, 24)}>
                 {block.heading ? <h2>{block.heading}</h2> : null}
