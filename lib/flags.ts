@@ -12,7 +12,7 @@
  *   Carbondale only: "Get an itemized quote within 24 hours" and
  *   "a certified arborist will follow up within one business day."
  * trust.insured           TRUST_INSURED
- *   Trust bar: "Insured: general liability and workers' comp".
+ *   Trust bar: plain text "Fully insured".
  * trust.isaCert           TRUST_ISA_CERT (TRUST_CERT is the same switch)
  *   Trust bar slot for ISA certification numbers and/or a verify link.
  *   Numbers: TRUST_ISA_CERT_NUMBERS. Link: TRUST_ISA_VERIFY_URL (https only).
