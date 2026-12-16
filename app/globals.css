@@ -171,6 +171,9 @@ button.btn:disabled { opacity: 0.65; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+.founder { overflow: hidden; }
+.founder-photo { position: relative; aspect-ratio: 4 / 5; background: var(--forest); }
+.founder-photo img { object-fit: cover; }
 .card { padding: 1rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
 .card img.icon { width: 52px; height: 52px; }
 .card p { color: var(--muted); flex: 1; }

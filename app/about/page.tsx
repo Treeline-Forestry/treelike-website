@@ -44,13 +44,15 @@ export default function AboutPage() {
                 description: founder.paragraphs[0],
               })}
             />
-            <Image
-              src={founder.image.src}
-              alt={founder.image.alt}
-              width={founder.image.width}
-              height={founder.image.height}
-              sizes="(max-width: 700px) 100vw, 40vw"
-            />
+            <div className="founder-photo">
+              <Image
+                src={founder.image.src}
+                alt={founder.image.alt}
+                fill
+                sizes="(max-width: 699px) 100vw, 40vw"
+                style={{ objectFit: "cover", objectPosition: founder.image.objectPosition }}
+              />
+            </div>
             <div>
               <h2>{founder.name}</h2>
               <p className="eyebrow">{founder.role}</p>

@@ -176,25 +176,27 @@ export function founderProfiles() {
 export const founders = [
   {
     name: "Chris DePriest",
-    role: "Co-founder | Arborist",
+    role: "Co-founder | Arborist | MW-5918A",
     jobTitle: "Co-founder and Arborist",
     image: {
       src: "/images/IMG_2638.jpeg",
       width: 1000,
       height: 1011,
       alt: "Chris DePriest, co-founder of Treeline Forestry, standing by a dark wooden door",
+      objectPosition: "center center",
     },
     paragraphs: [chrisWithoutYears],
   },
   {
     name: "Frank Houpt",
-    role: "Co-founder | Arborist",
+    role: "Co-founder | Arborist | RM-8970AT",
     jobTitle: "Co-founder and Arborist",
     image: {
       src: "/images/IMG_4602.jpg",
       width: 1000,
       height: 1333,
       alt: "Frank Houpt of Treeline Forestry with his son, both in ski helmets and goggles, on a snowy slope with aspens",
+      objectPosition: "center 32%",
     },
     paragraphs: [
       "Raised in this valley from a young age, I have a lifelong connection to the landscapes and forests that define our community. As a certified arborist, I am committed to providing skilled, reliable tree care that supports safety, enjoyment and the long-term health of our natural environment.",
